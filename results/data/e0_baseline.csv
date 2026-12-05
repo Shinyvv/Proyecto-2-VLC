@@ -1,0 +1,2 @@
+experiment,distance_m,lateral_offset_m,fov_deg,dust_model,beta_per_m,beta_sampled_mean,p_b,blocked_frac,t_a_c,t_j_c,p_r_w_mean,snr_lin_mean,snr_db_mean,ber_mean,ber_std,outage_prob,outage_ci_low,outage_ci_high,seed,git_hash
+e0_baseline,4.0,0.0,60.0,fixed,0.0,0.0,0.0,0.0,25.0,85.0,4.894014500075781e-06,20835.15116311156,43.18796655696444,0.0,0.0,0.0,0.0,0.003826898586390522,42,no-git

@@ -1,0 +1,19 @@
+extends: "../base.yaml"
+
+experiment:
+  name: "e1_dust"
+  description: "E1: Barrido fino de beta (0 a 0.25 m^-1) con polvo lognormal a d=9 m"
+  n_realizations: 2000
+  sweep:
+    beta_per_m: [0.0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08, 0.10, 0.12, 0.15, 0.20, 0.25]
+
+geometry:
+  rx_lateral_offset_m: 8.06225774829855  # d = sqrt(4^2 + 8.0623^2) = 9.0 m
+
+receiver:
+  fov_deg: 90.0  # R13 usa 90 deg para cubrir d=9 m sin corte de FOV
+
+environment:
+  dust:
+    model: "lognormal"
+    sigma_ln: 0.35

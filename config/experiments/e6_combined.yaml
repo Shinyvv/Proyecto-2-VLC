@@ -1,0 +1,22 @@
+extends: "../base.yaml"
+
+experiment:
+  name: "e6_combined"
+  description: "E6: Combinacion de polvo moderado, bloqueo y temperatura alta (discriminante)"
+  n_realizations: 2000
+
+geometry:
+  rx_lateral_offset_m: 4.47213595499958  # d = sqrt(4^2 + 4.4721^2) = 6.0 m
+
+receiver:
+  fov_deg: 90.0
+
+environment:
+  dust:
+    model: "lognormal"
+    beta_per_m: 0.15
+    sigma_ln: 0.35
+  blockage:
+    p_b: 0.10
+  temperature:
+    t_a_c: 65.0

@@ -1,0 +1,5 @@
+extends: "../base.yaml"
+
+experiment:
+  name: "e0_baseline"
+  description: "E0: Referencia sin polvo, sin bloqueo, 25 C, d=4 m"

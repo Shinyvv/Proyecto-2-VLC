@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Node / front
+node_modules/
+dist/
+.vite/
+
+# Herramientas locales
+.claude_launch_tmp
+.claude/settings.local.json

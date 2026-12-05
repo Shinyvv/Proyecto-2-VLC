@@ -1,0 +1,17 @@
+extends: "../base.yaml"
+
+experiment:
+  name: "e5_dust_distance"
+  description: "E5: Malla 2D de beta (0 a 0.5 m^-1, lognormal) x d (4 a 9 m) para region operativa segura"
+  n_realizations: 1000
+  sweep:
+    beta_per_m: [0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50]
+    distance_m: [4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0]
+
+receiver:
+  fov_deg: 90.0  # Cubre toda la malla hasta d=9 m sin corte de FOV
+
+environment:
+  dust:
+    model: "lognormal"
+    sigma_ln: 0.35

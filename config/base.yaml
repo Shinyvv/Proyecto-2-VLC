@@ -1,0 +1,63 @@
+# Configuración base del enlace VLC industrial (Escenario E0: referencia sin polvo, sin bloqueo, 25 °C)
+
+experiment:
+  name: "e0_baseline"
+  description: "Enlace VLC de referencia (beta=0, p_b=0, T_a=25 C, d=4 m)"
+  seed: 42
+  n_realizations: 1000
+  n_bits_mc: 100000
+  ber_target: 1.0e-3
+
+geometry:
+  room_length_m: 20.0
+  room_width_m: 20.0
+  ceiling_height_m: 5.0
+  tx_position_m: [0.0, 0.0, 5.0]
+  tx_normal: [0.0, 0.0, -1.0]
+  rx_height_m: 1.0
+  rx_lateral_offset_m: 0.0
+  rx_normal: [0.0, 0.0, 1.0]
+
+transmitter:
+  p_t_25_w: 1.0
+  half_angle_deg: 60.0
+  data_rate_bps: 1.0e+6
+  p_disip_w: 3.0
+  r_th_k_per_w: 20.0
+  k_t_per_k: 0.003
+
+receiver:
+  area_m2: 1.0e-4
+  responsivity_a_per_w: 0.53
+  filter_transmittance: 1.0
+  refractive_index: 1.5
+  fov_deg: 60.0
+  i_bg_a: 1.0e-3
+  scale_i_bg_with_fov: true
+  fov_ref_deg: 60.0
+  noise_bandwidth_hz: 1.0e+6
+  r_f_ohm: 1.0e+4
+
+environment:
+  dust:
+    model: "fixed"
+    beta_per_m: 0.0
+    sigma_ln: 0.0
+    beta_max_per_m: 1.5
+    alpha: 2.0
+    beta_shape: 5.0
+  blockage:
+    p_b: 0.0
+  temperature:
+    t_a_c: 25.0
+
+wifi_comparison:
+  enabled: false
+  freq_hz: 5.0e+9
+  tx_power_dbm: 20.0
+  breakpoint_m: 5.0
+  post_bp_exponent: 3.5
+  noise_psd_dbm_per_hz: -174.0
+  bandwidth_hz: 1.0e+6
+  shadowing_std_db: 4.0
+  blockage_loss_db: 15.0

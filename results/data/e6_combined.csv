@@ -1,0 +1,2 @@
+experiment,distance_m,lateral_offset_m,fov_deg,dust_model,beta_per_m,beta_sampled_mean,p_b,blocked_frac,t_a_c,t_j_c,p_r_w_mean,snr_lin_mean,snr_db_mean,ber_mean,ber_std,outage_prob,outage_ci_low,outage_ci_high,seed,git_hash
+e6_combined,6.0,4.47213595499958,90.0,lognormal,0.15,0.15056159074337266,0.1,0.105,65.0,125.0,2.3612680056875287e-07,44.11269030638218,16.445635449601678,0.05279101977956587,0.15320130113421435,0.1305,0.11644231082223422,0.14597443908454488,42,no-git
