@@ -1,0 +1,5717 @@
+{
+ "version": 1,
+ "casos": [
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.0,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 7.125016348901757,
+    "psi_grados": 7.125016348901757,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.123105625617661,
+    "phi_grados": 14.036243467926484,
+    "psi_grados": 14.036243467926484,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.47213595499958,
+    "phi_grados": 26.565051177077994,
+    "psi_grados": 26.565051177077994,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.185556864985669,
+    "phi_grados": 39.52263127117112,
+    "psi_grados": 39.52263127117112,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.656854249492381,
+    "phi_grados": 45.00000000000001,
+    "psi_grados": 45.00000000000001,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 6.800735254367722,
+    "phi_grados": 53.9726266148964,
+    "psi_grados": 53.9726266148964,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.00155609865981,
+    "phi_grados": 60.00643295634732,
+    "psi_grados": 60.00643295634732,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.997977550538788,
+    "phi_grados": 63.60581048198031,
+    "psi_grados": 63.60581048198031,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 10.770329614269007,
+    "phi_grados": 68.19859051364818,
+    "psi_grados": 68.19859051364818,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.0,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 7.125016348901757,
+    "psi_grados": 7.125016348901757,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.123105625617661,
+    "phi_grados": 14.036243467926484,
+    "psi_grados": 14.036243467926484,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.47213595499958,
+    "phi_grados": 26.565051177077994,
+    "psi_grados": 26.565051177077994,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.185556864985669,
+    "phi_grados": 39.52263127117112,
+    "psi_grados": 39.52263127117112,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.656854249492381,
+    "phi_grados": 45.00000000000001,
+    "psi_grados": 45.00000000000001,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 6.800735254367722,
+    "phi_grados": 53.9726266148964,
+    "psi_grados": 53.9726266148964,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.00155609865981,
+    "phi_grados": 60.00643295634732,
+    "psi_grados": 60.00643295634732,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.997977550538788,
+    "phi_grados": 63.60581048198031,
+    "psi_grados": 63.60581048198031,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 10.770329614269007,
+    "phi_grados": 68.19859051364818,
+    "psi_grados": 68.19859051364818,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.0,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 7.125016348901757,
+    "psi_grados": 7.125016348901757,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.123105625617661,
+    "phi_grados": 14.036243467926484,
+    "psi_grados": 14.036243467926484,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.47213595499958,
+    "phi_grados": 26.565051177077994,
+    "psi_grados": 26.565051177077994,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.185556864985669,
+    "phi_grados": 39.52263127117112,
+    "psi_grados": 39.52263127117112,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 6.800735254367722,
+    "phi_grados": 53.9726266148964,
+    "psi_grados": 53.9726266148964,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.00155609865981,
+    "phi_grados": 60.00643295634732,
+    "psi_grados": 60.00643295634732,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.997977550538788,
+    "phi_grados": 63.60581048198031,
+    "psi_grados": 63.60581048198031,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 10.770329614269007,
+    "phi_grados": 68.19859051364818,
+    "psi_grados": 68.19859051364818,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.0,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 7.125016348901757,
+    "psi_grados": 7.125016348901757,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.123105625617661,
+    "phi_grados": 14.036243467926484,
+    "psi_grados": 14.036243467926484,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.47213595499958,
+    "phi_grados": 26.565051177077994,
+    "psi_grados": 26.565051177077994,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.185556864985669,
+    "phi_grados": 39.52263127117112,
+    "psi_grados": 39.52263127117112,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.656854249492381,
+    "phi_grados": 45.00000000000001,
+    "psi_grados": 45.00000000000001,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 6.800735254367722,
+    "phi_grados": 53.9726266148964,
+    "psi_grados": 53.9726266148964,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.00155609865981,
+    "phi_grados": 60.00643295634732,
+    "psi_grados": 60.00643295634732,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.997977550538788,
+    "phi_grados": 63.60581048198031,
+    "psi_grados": 63.60581048198031,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 10.770329614269007,
+    "phi_grados": 68.19859051364818,
+    "psi_grados": 68.19859051364818,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.0,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 7.125016348901757,
+    "psi_grados": 7.125016348901757,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.123105625617661,
+    "phi_grados": 14.036243467926484,
+    "psi_grados": 14.036243467926484,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.47213595499958,
+    "phi_grados": 26.565051177077994,
+    "psi_grados": 26.565051177077994,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.185556864985669,
+    "phi_grados": 39.52263127117112,
+    "psi_grados": 39.52263127117112,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.656854249492381,
+    "phi_grados": 45.00000000000001,
+    "psi_grados": 45.00000000000001,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 6.800735254367722,
+    "phi_grados": 53.9726266148964,
+    "psi_grados": 53.9726266148964,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.00155609865981,
+    "phi_grados": 60.00643295634732,
+    "psi_grados": 60.00643295634732,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.997977550538788,
+    "phi_grados": 63.60581048198031,
+    "psi_grados": 63.60581048198031,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 10.770329614269007,
+    "phi_grados": 68.19859051364818,
+    "psi_grados": 68.19859051364818,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.0,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 7.125016348901757,
+    "psi_grados": 7.125016348901757,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.123105625617661,
+    "phi_grados": 14.036243467926484,
+    "psi_grados": 14.036243467926484,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.47213595499958,
+    "phi_grados": 26.565051177077994,
+    "psi_grados": 26.565051177077994,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.185556864985669,
+    "phi_grados": 39.52263127117112,
+    "psi_grados": 39.52263127117112,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.656854249492381,
+    "phi_grados": 45.00000000000001,
+    "psi_grados": 45.00000000000001,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 6.800735254367722,
+    "phi_grados": 53.9726266148964,
+    "psi_grados": 53.9726266148964,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.00155609865981,
+    "phi_grados": 60.00643295634732,
+    "psi_grados": 60.00643295634732,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.997977550538788,
+    "phi_grados": 63.60581048198031,
+    "psi_grados": 63.60581048198031,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 10.770329614269007,
+    "phi_grados": 68.19859051364818,
+    "psi_grados": 68.19859051364818,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.309401076758503,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.0,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 7.125016348901757,
+    "psi_grados": 7.125016348901757,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.123105625617661,
+    "phi_grados": 14.036243467926484,
+    "psi_grados": 14.036243467926484,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.47213595499958,
+    "phi_grados": 26.565051177077994,
+    "psi_grados": 26.565051177077994,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.185556864985669,
+    "phi_grados": 39.52263127117112,
+    "psi_grados": 39.52263127117112,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.656854249492381,
+    "phi_grados": 45.00000000000001,
+    "psi_grados": 45.00000000000001,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 6.800735254367722,
+    "phi_grados": 53.9726266148964,
+    "psi_grados": 53.9726266148964,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.00155609865981,
+    "phi_grados": 60.00643295634732,
+    "psi_grados": 60.00643295634732,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.997977550538788,
+    "phi_grados": 63.60581048198031,
+    "psi_grados": 63.60581048198031,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 10.770329614269007,
+    "phi_grados": 68.19859051364818,
+    "psi_grados": 68.19859051364818,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 0.7053079228338599,
+    "corte_fov_m": 4.0617064475429805
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.0,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 7.125016348901757,
+    "psi_grados": 7.125016348901757,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.123105625617661,
+    "phi_grados": 14.036243467926484,
+    "psi_grados": 14.036243467926484,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.47213595499958,
+    "phi_grados": 26.565051177077994,
+    "psi_grados": 26.565051177077994,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.185556864985669,
+    "phi_grados": 39.52263127117112,
+    "psi_grados": 39.52263127117112,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.656854249492381,
+    "phi_grados": 45.00000000000001,
+    "psi_grados": 45.00000000000001,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 6.800735254367722,
+    "phi_grados": 53.9726266148964,
+    "psi_grados": 53.9726266148964,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.00155609865981,
+    "phi_grados": 60.00643295634732,
+    "psi_grados": 60.00643295634732,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.997977550538788,
+    "phi_grados": 63.60581048198031,
+    "psi_grados": 63.60581048198031,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 10.770329614269007,
+    "phi_grados": 68.19859051364818,
+    "psi_grados": 68.19859051364818,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 2.309401076758503,
+    "corte_fov_m": 4.618802153517006
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.0,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 7.125016348901757,
+    "psi_grados": 7.125016348901757,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.123105625617661,
+    "phi_grados": 14.036243467926484,
+    "psi_grados": 14.036243467926484,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.47213595499958,
+    "phi_grados": 26.565051177077994,
+    "psi_grados": 26.565051177077994,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.185556864985669,
+    "phi_grados": 39.52263127117112,
+    "psi_grados": 39.52263127117112,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 6.800735254367722,
+    "phi_grados": 53.9726266148964,
+    "psi_grados": 53.9726266148964,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.00155609865981,
+    "phi_grados": 60.00643295634732,
+    "psi_grados": 60.00643295634732,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.997977550538788,
+    "phi_grados": 63.60581048198031,
+    "psi_grados": 63.60581048198031,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 10.770329614269007,
+    "phi_grados": 68.19859051364818,
+    "psi_grados": 68.19859051364818,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 3.9999999999999996,
+    "corte_fov_m": 5.65685424949238
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.0,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 7.125016348901757,
+    "psi_grados": 7.125016348901757,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.123105625617661,
+    "phi_grados": 14.036243467926484,
+    "psi_grados": 14.036243467926484,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.47213595499958,
+    "phi_grados": 26.565051177077994,
+    "psi_grados": 26.565051177077994,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.185556864985669,
+    "phi_grados": 39.52263127117112,
+    "psi_grados": 39.52263127117112,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.656854249492381,
+    "phi_grados": 45.00000000000001,
+    "psi_grados": 45.00000000000001,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 6.800735254367722,
+    "phi_grados": 53.9726266148964,
+    "psi_grados": 53.9726266148964,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.00155609865981,
+    "phi_grados": 60.00643295634732,
+    "psi_grados": 60.00643295634732,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.997977550538788,
+    "phi_grados": 63.60581048198031,
+    "psi_grados": 63.60581048198031,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 10.770329614269007,
+    "phi_grados": 68.19859051364818,
+    "psi_grados": 68.19859051364818,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 6.928203230275507,
+    "corte_fov_m": 7.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.0,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 7.125016348901757,
+    "psi_grados": 7.125016348901757,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.123105625617661,
+    "phi_grados": 14.036243467926484,
+    "psi_grados": 14.036243467926484,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.47213595499958,
+    "phi_grados": 26.565051177077994,
+    "psi_grados": 26.565051177077994,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.185556864985669,
+    "phi_grados": 39.52263127117112,
+    "psi_grados": 39.52263127117112,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.656854249492381,
+    "phi_grados": 45.00000000000001,
+    "psi_grados": 45.00000000000001,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 6.800735254367722,
+    "phi_grados": 53.9726266148964,
+    "psi_grados": 53.9726266148964,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.00155609865981,
+    "phi_grados": 60.00643295634732,
+    "psi_grados": 60.00643295634732,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.997977550538788,
+    "phi_grados": 63.60581048198031,
+    "psi_grados": 63.60581048198031,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 10.770329614269007,
+    "phi_grados": 68.19859051364818,
+    "psi_grados": 68.19859051364818,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": 14.92820323027551,
+    "corte_fov_m": 15.454813220625095
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.0,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 7.125016348901757,
+    "psi_grados": 7.125016348901757,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.123105625617661,
+    "phi_grados": 14.036243467926484,
+    "psi_grados": 14.036243467926484,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 4.47213595499958,
+    "phi_grados": 26.565051177077994,
+    "psi_grados": 26.565051177077994,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.185556864985669,
+    "phi_grados": 39.52263127117112,
+    "psi_grados": 39.52263127117112,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 5.656854249492381,
+    "phi_grados": 45.00000000000001,
+    "psi_grados": 45.00000000000001,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 6.800735254367722,
+    "phi_grados": 53.9726266148964,
+    "psi_grados": 53.9726266148964,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.00155609865981,
+    "phi_grados": 60.00643295634732,
+    "psi_grados": 60.00643295634732,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 8.997977550538788,
+    "phi_grados": 63.60581048198031,
+    "psi_grados": 63.60581048198031,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.0,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 4.0,
+    "distancia_m": 10.770329614269007,
+    "phi_grados": 68.19859051364818,
+    "psi_grados": 68.19859051364818,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 6.928203230275507,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5355339059327378,
+    "phi_grados": 8.130102354156005,
+    "psi_grados": 8.130102354156005,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.640054944640259,
+    "phi_grados": 15.945395900922858,
+    "psi_grados": 15.945395900922858,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 29.744881296942214,
+    "psi_grados": 29.744881296942214,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.810405388322278,
+    "phi_grados": 43.31531568210371,
+    "psi_grados": 43.31531568210371,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 5.315072906367325,
+    "phi_grados": 48.81407483429036,
+    "psi_grados": 48.81407483429036,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 6.519202405202649,
+    "phi_grados": 57.52880770915152,
+    "psi_grados": 57.52880770915152,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 7.763691132444669,
+    "phi_grados": 63.203918706026535,
+    "psi_grados": 63.203918706026535,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 8.787126947984763,
+    "phi_grados": 66.52743295168231,
+    "psi_grados": 66.52743295168231,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 10.594810050208546,
+    "phi_grados": 70.70995378081128,
+    "psi_grados": 70.70995378081128,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5355339059327378,
+    "phi_grados": 8.130102354156005,
+    "psi_grados": 8.130102354156005,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.640054944640259,
+    "phi_grados": 15.945395900922858,
+    "psi_grados": 15.945395900922858,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 29.744881296942214,
+    "psi_grados": 29.744881296942214,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.810405388322278,
+    "phi_grados": 43.31531568210371,
+    "psi_grados": 43.31531568210371,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 5.315072906367325,
+    "phi_grados": 48.81407483429036,
+    "psi_grados": 48.81407483429036,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 6.519202405202649,
+    "phi_grados": 57.52880770915152,
+    "psi_grados": 57.52880770915152,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 7.763691132444669,
+    "phi_grados": 63.203918706026535,
+    "psi_grados": 63.203918706026535,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 8.787126947984763,
+    "phi_grados": 66.52743295168231,
+    "psi_grados": 66.52743295168231,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 10.594810050208546,
+    "phi_grados": 70.70995378081128,
+    "psi_grados": 70.70995378081128,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5355339059327378,
+    "phi_grados": 8.130102354156005,
+    "psi_grados": 8.130102354156005,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.640054944640259,
+    "phi_grados": 15.945395900922858,
+    "psi_grados": 15.945395900922858,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 29.744881296942214,
+    "psi_grados": 29.744881296942214,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.810405388322278,
+    "phi_grados": 43.31531568210371,
+    "psi_grados": 43.31531568210371,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 5.315072906367325,
+    "phi_grados": 48.81407483429036,
+    "psi_grados": 48.81407483429036,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 6.519202405202649,
+    "phi_grados": 57.52880770915152,
+    "psi_grados": 57.52880770915152,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 7.763691132444669,
+    "phi_grados": 63.203918706026535,
+    "psi_grados": 63.203918706026535,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 8.787126947984763,
+    "phi_grados": 66.52743295168231,
+    "psi_grados": 66.52743295168231,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 10.594810050208546,
+    "phi_grados": 70.70995378081128,
+    "psi_grados": 70.70995378081128,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5355339059327378,
+    "phi_grados": 8.130102354156005,
+    "psi_grados": 8.130102354156005,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.640054944640259,
+    "phi_grados": 15.945395900922858,
+    "psi_grados": 15.945395900922858,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 29.744881296942214,
+    "psi_grados": 29.744881296942214,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.810405388322278,
+    "phi_grados": 43.31531568210371,
+    "psi_grados": 43.31531568210371,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 5.315072906367325,
+    "phi_grados": 48.81407483429036,
+    "psi_grados": 48.81407483429036,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 6.519202405202649,
+    "phi_grados": 57.52880770915152,
+    "psi_grados": 57.52880770915152,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 7.763691132444669,
+    "phi_grados": 63.203918706026535,
+    "psi_grados": 63.203918706026535,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 8.787126947984763,
+    "phi_grados": 66.52743295168231,
+    "psi_grados": 66.52743295168231,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 10.594810050208546,
+    "phi_grados": 70.70995378081128,
+    "psi_grados": 70.70995378081128,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5355339059327378,
+    "phi_grados": 8.130102354156005,
+    "psi_grados": 8.130102354156005,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.640054944640259,
+    "phi_grados": 15.945395900922858,
+    "psi_grados": 15.945395900922858,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 29.744881296942214,
+    "psi_grados": 29.744881296942214,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.810405388322278,
+    "phi_grados": 43.31531568210371,
+    "psi_grados": 43.31531568210371,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 5.315072906367325,
+    "phi_grados": 48.81407483429036,
+    "psi_grados": 48.81407483429036,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 6.519202405202649,
+    "phi_grados": 57.52880770915152,
+    "psi_grados": 57.52880770915152,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 7.763691132444669,
+    "phi_grados": 63.203918706026535,
+    "psi_grados": 63.203918706026535,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 8.787126947984763,
+    "phi_grados": 66.52743295168231,
+    "psi_grados": 66.52743295168231,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 10.594810050208546,
+    "phi_grados": 70.70995378081128,
+    "psi_grados": 70.70995378081128,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5355339059327378,
+    "phi_grados": 8.130102354156005,
+    "psi_grados": 8.130102354156005,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.640054944640259,
+    "phi_grados": 15.945395900922858,
+    "psi_grados": 15.945395900922858,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 29.744881296942214,
+    "psi_grados": 29.744881296942214,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.810405388322278,
+    "phi_grados": 43.31531568210371,
+    "psi_grados": 43.31531568210371,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 5.315072906367325,
+    "phi_grados": 48.81407483429036,
+    "psi_grados": 48.81407483429036,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 6.519202405202649,
+    "phi_grados": 57.52880770915152,
+    "psi_grados": 57.52880770915152,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 7.763691132444669,
+    "phi_grados": 63.203918706026535,
+    "psi_grados": 63.203918706026535,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 8.787126947984763,
+    "phi_grados": 66.52743295168231,
+    "psi_grados": 66.52743295168231,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 30.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 10.594810050208546,
+    "phi_grados": 70.70995378081128,
+    "psi_grados": 70.70995378081128,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 2.02072594216369,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5355339059327378,
+    "phi_grados": 8.130102354156005,
+    "psi_grados": 8.130102354156005,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.640054944640259,
+    "phi_grados": 15.945395900922858,
+    "psi_grados": 15.945395900922858,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 29.744881296942214,
+    "psi_grados": 29.744881296942214,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.810405388322278,
+    "phi_grados": 43.31531568210371,
+    "psi_grados": 43.31531568210371,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 5.315072906367325,
+    "phi_grados": 48.81407483429036,
+    "psi_grados": 48.81407483429036,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 6.519202405202649,
+    "phi_grados": 57.52880770915152,
+    "psi_grados": 57.52880770915152,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 7.763691132444669,
+    "phi_grados": 63.203918706026535,
+    "psi_grados": 63.203918706026535,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 8.787126947984763,
+    "phi_grados": 66.52743295168231,
+    "psi_grados": 66.52743295168231,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 10.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 10.594810050208546,
+    "phi_grados": 70.70995378081128,
+    "psi_grados": 70.70995378081128,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 0.6171444324796274,
+    "corte_fov_m": 3.5539931416001074
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5355339059327378,
+    "phi_grados": 8.130102354156005,
+    "psi_grados": 8.130102354156005,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.640054944640259,
+    "phi_grados": 15.945395900922858,
+    "psi_grados": 15.945395900922858,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 29.744881296942214,
+    "psi_grados": 29.744881296942214,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.810405388322278,
+    "phi_grados": 43.31531568210371,
+    "psi_grados": 43.31531568210371,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 5.315072906367325,
+    "phi_grados": 48.81407483429036,
+    "psi_grados": 48.81407483429036,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 6.519202405202649,
+    "phi_grados": 57.52880770915152,
+    "psi_grados": 57.52880770915152,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 7.763691132444669,
+    "phi_grados": 63.203918706026535,
+    "psi_grados": 63.203918706026535,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 8.787126947984763,
+    "phi_grados": 66.52743295168231,
+    "psi_grados": 66.52743295168231,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 30.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 10.594810050208546,
+    "phi_grados": 70.70995378081128,
+    "psi_grados": 70.70995378081128,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 2.02072594216369,
+    "corte_fov_m": 4.04145188432738
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5355339059327378,
+    "phi_grados": 8.130102354156005,
+    "psi_grados": 8.130102354156005,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.640054944640259,
+    "phi_grados": 15.945395900922858,
+    "psi_grados": 15.945395900922858,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 29.744881296942214,
+    "psi_grados": 29.744881296942214,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.810405388322278,
+    "phi_grados": 43.31531568210371,
+    "psi_grados": 43.31531568210371,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 5.315072906367325,
+    "phi_grados": 48.81407483429036,
+    "psi_grados": 48.81407483429036,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 6.519202405202649,
+    "phi_grados": 57.52880770915152,
+    "psi_grados": 57.52880770915152,
+    "dentro_fov": false,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 7.763691132444669,
+    "phi_grados": 63.203918706026535,
+    "psi_grados": 63.203918706026535,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 8.787126947984763,
+    "phi_grados": 66.52743295168231,
+    "psi_grados": 66.52743295168231,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 45.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 10.594810050208546,
+    "phi_grados": 70.70995378081128,
+    "psi_grados": 70.70995378081128,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 3.4999999999999996,
+    "corte_fov_m": 4.949747468305833
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5355339059327378,
+    "phi_grados": 8.130102354156005,
+    "psi_grados": 8.130102354156005,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.640054944640259,
+    "phi_grados": 15.945395900922858,
+    "psi_grados": 15.945395900922858,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 29.744881296942214,
+    "psi_grados": 29.744881296942214,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.810405388322278,
+    "phi_grados": 43.31531568210371,
+    "psi_grados": 43.31531568210371,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 5.315072906367325,
+    "phi_grados": 48.81407483429036,
+    "psi_grados": 48.81407483429036,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 6.519202405202649,
+    "phi_grados": 57.52880770915152,
+    "psi_grados": 57.52880770915152,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 7.763691132444669,
+    "phi_grados": 63.203918706026535,
+    "psi_grados": 63.203918706026535,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 8.787126947984763,
+    "phi_grados": 66.52743295168231,
+    "psi_grados": 66.52743295168231,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 60.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 10.594810050208546,
+    "phi_grados": 70.70995378081128,
+    "psi_grados": 70.70995378081128,
+    "dentro_fov": false,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 6.062177826491069,
+    "corte_fov_m": 6.999999999999998
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5355339059327378,
+    "phi_grados": 8.130102354156005,
+    "psi_grados": 8.130102354156005,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.640054944640259,
+    "phi_grados": 15.945395900922858,
+    "psi_grados": 15.945395900922858,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 29.744881296942214,
+    "psi_grados": 29.744881296942214,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.810405388322278,
+    "phi_grados": 43.31531568210371,
+    "psi_grados": 43.31531568210371,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 5.315072906367325,
+    "phi_grados": 48.81407483429036,
+    "psi_grados": 48.81407483429036,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 6.519202405202649,
+    "phi_grados": 57.52880770915152,
+    "psi_grados": 57.52880770915152,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 7.763691132444669,
+    "phi_grados": 63.203918706026535,
+    "psi_grados": 63.203918706026535,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 8.787126947984763,
+    "phi_grados": 66.52743295168231,
+    "psi_grados": 66.52743295168231,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 75.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 10.594810050208546,
+    "phi_grados": 70.70995378081128,
+    "psi_grados": 70.70995378081128,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": 13.062177826491071,
+    "corte_fov_m": 13.522961568046957
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5,
+    "phi_grados": 0.0,
+    "psi_grados": 0.0,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 0.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.5355339059327378,
+    "phi_grados": 8.130102354156005,
+    "psi_grados": 8.130102354156005,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 1.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 3.640054944640259,
+    "phi_grados": 15.945395900922858,
+    "psi_grados": 15.945395900922858,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 2.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.031128874149275,
+    "phi_grados": 29.744881296942214,
+    "psi_grados": 29.744881296942214,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 3.3,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 4.810405388322278,
+    "phi_grados": 43.31531568210371,
+    "psi_grados": 43.31531568210371,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 4.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 5.315072906367325,
+    "phi_grados": 48.81407483429036,
+    "psi_grados": 48.81407483429036,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 5.5,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 6.519202405202649,
+    "phi_grados": 57.52880770915152,
+    "psi_grados": 57.52880770915152,
+    "dentro_fov": true,
+    "dentro_cono": true,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 6.93,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 7.763691132444669,
+    "phi_grados": 63.203918706026535,
+    "psi_grados": 63.203918706026535,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 8.06,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 8.787126947984763,
+    "phi_grados": 66.52743295168231,
+    "psi_grados": 66.52743295168231,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  },
+  {
+   "entrada": {
+    "tx_m": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "altura_rx_m": 1.5,
+    "desplazamiento_m": 10.0,
+    "semiangulo_grados": 60.0,
+    "fov_grados": 90.0
+   },
+   "salida": {
+    "dz_m": 3.5,
+    "distancia_m": 10.594810050208546,
+    "phi_grados": 70.70995378081128,
+    "psi_grados": 70.70995378081128,
+    "dentro_fov": true,
+    "dentro_cono": false,
+    "radio_huella_m": 6.062177826491069,
+    "radio_fov_m": null,
+    "corte_fov_m": null
+   }
+  }
+ ]
+}

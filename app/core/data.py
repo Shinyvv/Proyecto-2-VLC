@@ -289,3 +289,331 @@ def analytic_curve(snr_db_min: float, snr_db_max: float, n: int = 200) -> pd.Dat
     snr_db = np.linspace(snr_db_min, snr_db_max, n)
     ber = metrics.ber_analytic(10.0 ** (snr_db / 10.0))
     return pd.DataFrame({"snr_db": snr_db, "ber": np.asarray(ber, dtype=float)})
+
+
+# ---------------------------------------------------------------------------
+# Ampliaciones para la interfaz nueva (estado nominal, desgloses, planes de ejecución)
+# ---------------------------------------------------------------------------
+
+from functools import lru_cache  # noqa: E402
+
+from vlc import channel as _canal  # noqa: E402
+from vlc import receiver as _receptor  # noqa: E402
+from vlc.environment import EnvState as _EstadoEntorno  # noqa: E402
+from vlc.environment import TemperatureProcess as _ProcesoTemperatura  # noqa: E402
+
+
+@lru_cache(maxsize=None)
+def _preset_cacheado(clave: str) -> SimConfig:
+    from app.core.presets import list_presets, load_preset
+
+    return load_preset(list_presets()[clave])
+
+
+def config_preset(clave: str) -> SimConfig:
+    """Copia de la configuración completa de un preset (E0..E6), sin Streamlit."""
+    return deepcopy(_preset_cacheado(clave))
+
+
+def beta_nominal(cfg: SimConfig) -> float:
+    """β medio del escenario: en modo Beta, su media β_máx·α/(α+b); si no, β configurado."""
+    d = cfg.environment.dust
+    if d.model == "beta":
+        return d.beta_max_per_m * d.alpha / (d.alpha + d.beta_shape)
+    return float(d.beta_per_m)
+
+
+def estado_nominal(cfg: SimConfig) -> _EstadoEntorno:
+    """Estado del entorno sin bloqueo y con β medio (base de margen, pérdidas y ruido)."""
+    t_j = _ProcesoTemperatura().sample(cfg, None)
+    return _EstadoEntorno(beta=beta_nominal(cfg), blocked=False, t_j_c=t_j,
+                          t_a_c=cfg.environment.temperature.t_a_c)
+
+
+def snr_nominal(cfg: SimConfig) -> float:
+    """SNR lineal en el estado nominal."""
+    env = estado_nominal(cfg)
+    return float(_receptor.snr(_canal.gain(cfg, env), cfg, env))
+
+
+def margen_nominal_db(cfg: SimConfig) -> float | None:
+    """Margen nominal = SNR nominal (dB) − γ_th (dB). None si la SNR nominal es 0 (fuera del FOV)."""
+    s = snr_nominal(cfg)
+    if s <= 0.0:
+        return None
+    return 10.0 * math.log10(s) - snr_threshold_db(cfg.experiment.ber_target)
+
+
+def perdidas_nominales(cfg: SimConfig) -> dict:
+    """Cascada de pérdidas (dB) en el estado nominal (ver vlc.channel.desglose_ganancia_db)."""
+    return _canal.desglose_ganancia_db(cfg, estado_nominal(cfg))
+
+
+def ruido_nominal(cfg: SimConfig) -> dict[str, float]:
+    """Componentes de ruido (A²) en el estado nominal."""
+    env = estado_nominal(cfg)
+    p_r = float(_canal.gain(cfg, env).P_r)
+    return _receptor.componentes_ruido(p_r, cfg, env.t_a_c)
+
+
+def distribucion_snr(snr_lineal: np.ndarray, umbral_db: float, n_clases: int = 24) -> dict:
+    """Histograma de la SNR por realización en dB; las realizaciones con SNR = 0 se cuentan aparte."""
+    s = np.asarray(snr_lineal, dtype=float)
+    n_total = int(s.size)
+    positivas = s[s > 0.0]
+    n_cero = n_total - int(positivas.size)
+    umbral_lin = 10.0 ** (umbral_db / 10.0)
+    bajo_umbral = int(np.count_nonzero(s < umbral_lin))
+    if positivas.size:
+        db = 10.0 * np.log10(positivas)
+        lo, hi = float(db.min()), float(db.max())
+        if hi - lo < 1e-9:
+            lo, hi = lo - 0.5, hi + 0.5
+        conteos, bordes = np.histogram(db, bins=n_clases, range=(lo, hi))
+        percentiles = {f"p{q}": float(np.percentile(db, q)) for q in (1, 5, 50, 95)}
+    else:
+        conteos, bordes, percentiles = np.zeros(0, dtype=int), np.zeros(0), {}
+    return {
+        "bordes_db": [float(b) for b in bordes],
+        "conteos": [int(c) for c in conteos],
+        "n_cero": n_cero,
+        "n_total": n_total,
+        "n_bajo_umbral": bajo_umbral,
+        "umbral_db": float(umbral_db),
+        "percentiles_db": percentiles,
+    }
+
+
+def distancia_maxima_segura(
+    df: pd.DataFrame,
+    objetivo: float,
+    columna: str = "ber_mean",
+    corte_fov_m: float | None = None,
+) -> dict:
+    """Primer cruce de `columna` por encima de `objetivo` al alejarse del LED (interpolación log10).
+
+    Si el cruce interpolado cae más allá del corte por FOV, se limita al corte (fuera del FOV no
+    llega señal, así que no se interpola a través de él).
+    Devuelve {'distancia_m': float | None, 'estado': 'cruce' | 'corte_fov' | 'todo_seguro' | 'nada_seguro'}.
+    """
+    sub = df.sort_values("distance_m")
+    d = sub["distance_m"].to_numpy(dtype=float)
+    y = np.log10(np.clip(sub[columna].to_numpy(dtype=float), BER_FLOOR, None))
+    obj = math.log10(objetivo)
+    malos = np.nonzero(y > obj)[0]
+    if malos.size == 0:
+        return {"distancia_m": None, "estado": "todo_seguro"}
+    i = int(malos[0])
+    if i == 0:
+        return {"distancia_m": None, "estado": "nada_seguro"}
+    x0, x1, y0, y1 = d[i - 1], d[i], y[i - 1], y[i]
+    frac = (obj - y0) / (y1 - y0) if y1 != y0 else 0.0
+    cruce = float(x0 + frac * (x1 - x0))
+    if corte_fov_m is not None and x0 <= corte_fov_m < cruce:
+        return {"distancia_m": float(corte_fov_m), "estado": "corte_fov"}
+    return {"distancia_m": cruce, "estado": "cruce"}
+
+
+def resumen_configuracion(cfg: SimConfig) -> list[str]:
+    """Etiquetas cortas de la configuración (distancia, polvo, FOV, temperatura, bloqueo)."""
+    d = cfg.environment.dust
+    polvo = "β ~ Beta" if d.model == "beta" else f"β {d.beta_per_m:g} m⁻¹ {DUST_LABELS.get(d.model, d.model)}"
+    return [
+        f"d {cfg.geometry.distance_m:.2f} m",
+        polvo,
+        f"FOV {cfg.receiver.fov_deg:.0f}°",
+        f"{cfg.environment.temperature.t_a_c:.0f} °C",
+        f"p_b {cfg.environment.blockage.p_b:g}",
+    ]
+
+
+DUST_LABELS = {"fixed": "fijo", "lognormal": "lognormal", "beta": "Beta"}
+
+# Campos de la UI que deben coincidir con E5 para marcar el punto del usuario en su mapa
+CAMPOS_REGION = ["fov_deg", "dust_model", "sigma_ln", "p_b", "t_a_c", "p_t_w", "i_bg_ma"]
+
+
+def diferencias_con_region(cfg: SimConfig) -> list[dict]:
+    """Parámetros (además de β y d, que son los ejes) en que el escenario difiere de E5."""
+    from app.core.params import params_from_config
+
+    ref = params_from_config(config_preset("E5"))
+    act = params_from_config(cfg)
+    difs = []
+    for campo in CAMPOS_REGION:
+        a, r = getattr(act, campo), getattr(ref, campo)
+        distinto = (abs(a - r) > 1e-9) if isinstance(a, float) else (a != r)
+        if campo == "sigma_ln" and act.dust_model != "lognormal":
+            distinto = False  # σ_ln solo cuenta en modo lognormal
+        if distinto:
+            difs.append({"campo": campo, "valor": a, "referencia": r})
+    return difs
+
+
+# --- Desglose E6 por factor (mismo cálculo que run_all.py) ---------------------
+
+E6_CASOS: list[tuple[str, str, float, float, float]] = [
+    # (etiqueta del informe, etiqueta de la interfaz, β, p_b, T_a)
+    ("E0 Ref. (d=4m, FOV=90°)", "Referencia (d = 4 m, FOV 90°)", 0.0, 0.0, 25.0),
+    ("Solo Polvo (d=6m)", "Solo polvo", 0.15, 0.0, 25.0),
+    ("Solo Bloqueo (d=6m)", "Solo bloqueo", 0.0, 0.10, 25.0),
+    ("Solo Temp. (d=6m)", "Solo temperatura", 0.0, 0.0, 65.0),
+    ("E6 Combinado (d=6m)", "Combinado", 0.15, 0.10, 65.0),
+]
+
+
+def configs_desglose_e6(base_e6: SimConfig) -> list[tuple[str, SimConfig]]:
+    """Configuraciones de los cinco casos del desglose E6 (referencia, factores y combinado)."""
+    out = []
+    for informe, _, beta, p_b, t_a in E6_CASOS:
+        c = deepcopy(base_e6)
+        if informe.startswith("E0"):
+            c.geometry.rx_lateral_offset_m = 0.0
+        c.environment.dust.beta_per_m = beta
+        c.environment.blockage.p_b = p_b
+        c.environment.temperature.t_a_c = t_a
+        out.append((informe, c))
+    return out
+
+
+# --- Comparación Wi-Fi (malla de la interfaz) ----------------------------------
+
+WIFI_DISTANCIAS: list[float] = [round(4.0 + 0.25 * i, 2) for i in range(21)]
+
+
+def configs_wifi(base_e2: SimConfig, distancias: list[float] | None = None) -> list[tuple[str, SimConfig]]:
+    """VLC con aire limpio y con polvo β = 0.2 (fijo), ambos con Wi-Fi 5 GHz activado."""
+    out = []
+    for etiqueta, beta in (("limpio", 0.0), ("polvo", 0.2)):
+        c = deepcopy(base_e2)
+        c.wifi_comparison.enabled = True
+        c.environment.dust.model = "fixed"
+        c.environment.dust.beta_per_m = beta
+        c.experiment.sweep = {"distance_m": list(distancias or WIFI_DISTANCIAS)}
+        out.append((etiqueta, c))
+    return out
+
+
+# --- Planes de ejecución (experimentos, región y validación) -------------------
+
+@dataclass(frozen=True)
+class CasoPlan:
+    """Una llamada a run(): etiqueta del caso, configuración y si incluye Monte Carlo."""
+
+    etiqueta: str
+    cfg: SimConfig
+    run_mc: bool = False
+
+
+@dataclass(frozen=True)
+class Experimento:
+    """Metadatos de un experimento de la interfaz."""
+
+    clave: str
+    titulo: str
+    factor: str  # geometria | polvo | bloqueo | temperatura | combinado | comparacion
+    frase: str
+    preset: str
+    usa_modo_polvo: bool
+    realizaciones_defecto: int
+
+
+EXPERIMENTOS: dict[str, Experimento] = {
+    "E1": Experimento("E1", "BER y outage frente al polvo", "polvo",
+                      "A 9 m, muy poco polvo basta para cruzar el umbral de BER.", "E1", True, 1000),
+    "E2": Experimento("E2", "BER frente a la distancia", "geometria",
+                      "El polvo recorta el alcance útil del enlace.", "E2", True, 300),
+    "E3": Experimento("E3", "Outage frente al bloqueo", "bloqueo",
+                      "El outage crece igual que la probabilidad de bloqueo.", "E3", False, 2000),
+    "E4": Experimento("E4", "Efecto de la temperatura", "temperatura",
+                      "El calor resta poco: solo importa cerca de la transición.", "E4", False, 500),
+    "E5": Experimento("E5", "Región operativa polvo × distancia", "polvo",
+                      "Dónde funciona el enlace según el polvo y la distancia.", "E5", True, 200),
+    "E6": Experimento("E6", "Desglose por factor", "combinado",
+                      "Qué factor pesa más cuando se combinan polvo, bloqueo y calor.", "E6", False, 2000),
+    "WIFI": Experimento("WIFI", "Comparación con Wi-Fi 5 GHz", "comparacion",
+                        "VLC frente a Wi-Fi a 1 Mb/s, con las limitaciones del modelo RF.", "E2", False, 1000),
+}
+
+MODOS_POLVO: list[str] = ["lognormal", "fixed"]
+BITS_VALIDACION: list[int] = [100_000, 1_000_000, 3_000_000]
+
+
+def plan_experimento(
+    clave: str,
+    modo_polvo: str | None = None,
+    realizaciones: int | None = None,
+    semilla: int = 42,
+) -> list[CasoPlan]:
+    """Llamadas a run() que reproducen un experimento de la interfaz."""
+    exp = EXPERIMENTOS[clave]
+    n = int(realizaciones or exp.realizaciones_defecto)
+    base = config_preset(exp.preset)
+    if clave in ("E1", "E2", "E3", "E5"):
+        modo = (modo_polvo or "lognormal") if exp.usa_modo_polvo else None
+        cfg = prepare_sweep_config(base, SWEEPS[clave], n, dust_model=modo, seed=semilla)
+        return [CasoPlan(modo or "", cfg)]
+    if clave == "E4":
+        spec = SWEEPS["E4"]
+        return [
+            CasoPlan("referencia", prepare_sweep_config(base, spec, n, seed=semilla)),
+            CasoPlan("transicion", prepare_sweep_config(e4_sensitivity_config(base), spec, n, seed=semilla)),
+        ]
+    if clave == "E6":
+        out = []
+        for etiqueta, c in configs_desglose_e6(base):
+            c.experiment.n_realizations = n
+            c.experiment.seed = int(semilla)
+            out.append(CasoPlan(etiqueta, c))
+        return out
+    if clave == "WIFI":
+        out = []
+        for etiqueta, c in configs_wifi(base):
+            c.experiment.n_realizations = n
+            c.experiment.seed = int(semilla)
+            out.append(CasoPlan(etiqueta, c))
+        return out
+    raise KeyError(f"Experimento desconocido: {clave}")
+
+
+def plan_validacion(n_bits: int, semilla: int = 42) -> list[CasoPlan]:
+    """Validación Monte Carlo (escenario E1 con β fijo), igual que run_all.py."""
+    return [CasoPlan("mc", mc_validation_config(config_preset("E1"), n_bits=n_bits, seed=semilla), run_mc=True)]
+
+
+def plan_region(cfg: SimConfig, realizaciones: int = 200) -> list[CasoPlan]:
+    """Mapa β × d (malla de E5) para el escenario del usuario, conservando el resto de parámetros."""
+    return [CasoPlan("mi_escenario", with_sweep(cfg, SWEEPS["E5"].sweep, realizaciones))]
+
+
+def puntos_del_plan(plan: list[CasoPlan]) -> int:
+    """Número total de puntos (filas) que producirá el plan."""
+    total = 0
+    for caso in plan:
+        n = 1
+        for vals in (caso.cfg.experiment.sweep or {}).values():
+            n *= len(vals)
+        total += n
+    return total
+
+
+def ejecutar_plan(plan: list[CasoPlan], runner: Runner = run, al_progresar=None) -> pd.DataFrame:
+    """Ejecuta el plan; con varios casos añade la columna 'case'. Progreso acumulado entre casos."""
+    total = puntos_del_plan(plan)
+    hechos = 0
+    tablas = []
+    for caso in plan:
+        base_hechos = hechos
+
+        def _progreso(completados: int, _total: int, _b: int = base_hechos):
+            return None if al_progresar is None else al_progresar(_b + completados, total)
+
+        kwargs = {"run_mc": caso.run_mc}
+        if al_progresar is not None:
+            kwargs["al_progresar"] = _progreso
+        df = runner(caso.cfg, **kwargs)
+        hechos += len(df)
+        if len(plan) > 1:
+            df["case"] = caso.etiqueta
+        tablas.append(df)
+    return pd.concat(tablas, ignore_index=True)

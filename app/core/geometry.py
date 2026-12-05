@@ -161,3 +161,10 @@ def obstacle_rect(geo: SceneGeometry, width_m: float = 0.8) -> Box:
     xm = 0.5 * (geo.tx_x + geo.rx_x)
     zm = 0.5 * (geo.tx_z + geo.rx_z)
     return Box(xm - width_m / 2, xm + width_m / 2, 0.0, min(geo.ceiling_m, zm + 0.6))
+
+
+def opacidad_obstaculo(p_b: float) -> float:
+    """Opacidad visual del obstáculo móvil: 0 sin bloqueo; de 0.25 a 1 hasta saturar en p_b = 0.3."""
+    if p_b <= 0.0:
+        return 0.0
+    return 0.25 + 0.75 * min(p_b / 0.3, 1.0)

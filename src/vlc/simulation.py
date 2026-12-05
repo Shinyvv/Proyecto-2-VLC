@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from functools import lru_cache
 from itertools import product
 import math
 from pathlib import Path
 import subprocess
-from typing import Any
+from typing import Any, Callable
 import numpy as np
 import pandas as pd
 
@@ -17,6 +18,15 @@ from vlc.config import SimConfig, load_config
 from vlc.environment import BlockageProcess, DustProcess, EnvState, TemperatureProcess
 
 
+class SimulacionCancelada(Exception):
+    """Se lanza cuando el callback de progreso de `run` pide detener la ejecución."""
+
+
+# Callback de progreso: recibe (puntos_completados, puntos_totales); si devuelve False, se cancela.
+AlProgresar = Callable[[int, int], "bool | None"]
+
+
+@lru_cache(maxsize=1)  # una consulta por proceso: evita ~36 ms de subprocess en cada llamada a run()
 def _get_git_hash() -> str:
     try:
         out = subprocess.check_output(
@@ -52,8 +62,13 @@ def run_point(
     cfg: SimConfig,
     rng: np.random.Generator,
     run_mc: bool = False,
+    muestras: dict[str, np.ndarray] | None = None,
 ) -> dict[str, Any]:
-    """Ejecuta n_realizations para un punto de configuración y calcula métricas."""
+    """Ejecuta n_realizations para un punto de configuración y calcula métricas.
+
+    Si se pasa `muestras` (un dict), se rellena con las muestras por realización
+    (snr, beta, bloqueada, p_r). No altera el resultado ni el consumo del generador.
+    """
     dust_proc = DustProcess()
     block_proc = BlockageProcess()
     temp_proc = TemperatureProcess()
@@ -86,6 +101,14 @@ def run_point(
         pr_samples[i] = ch_i.P_r
         snr_samples[i] = snr_i
         ber_samples[i] = ber_i
+
+    if muestras is not None:
+        muestras.update(
+            snr=snr_samples.copy(),
+            beta=beta_samples.copy(),
+            bloqueada=blocked_samples.copy(),
+            p_r=pr_samples.copy(),
+        )
 
     snr_th = metrics.snr_threshold_for_ber(cfg.experiment.ber_target)
     p_out, (out_lo, out_hi) = metrics.outage_probability(snr_samples, snr_th)
@@ -147,8 +170,13 @@ def run(
     experiment_cfg: SimConfig | str | Path,
     run_mc: bool = False,
     save_csv_path: str | Path | None = None,
+    al_progresar: AlProgresar | None = None,
 ) -> pd.DataFrame:
-    """Ejecuta un experimento completo (con barridos si existen) y retorna un DataFrame."""
+    """Ejecuta un experimento completo (con barridos si existen) y retorna un DataFrame.
+
+    `al_progresar(completados, total)` se llama tras cada punto; si devuelve False se lanza
+    `SimulacionCancelada`. Sin callback, el comportamiento es el de siempre.
+    """
     cfg = (
         load_config(experiment_cfg)
         if isinstance(experiment_cfg, (str, Path))
@@ -166,7 +194,8 @@ def run(
     git_hash = _get_git_hash()
 
     rows: list[dict[str, Any]] = []
-    for combo, child_ss in zip(grid, child_seeds):
+    total = len(grid)
+    for completados, (combo, child_ss) in enumerate(zip(grid, child_seeds), start=1):
         point_cfg = deepcopy(cfg)
         for k, v in zip(keys, combo):
             _apply_override(point_cfg, k, v)
@@ -176,6 +205,8 @@ def run(
         row["seed"] = cfg.experiment.seed
         row["git_hash"] = git_hash
         rows.append(row)
+        if al_progresar is not None and al_progresar(completados, total) is False:
+            raise SimulacionCancelada(f"Cancelada tras {completados} de {total} puntos")
 
     df = pd.DataFrame(rows)
     if save_csv_path is not None:
@@ -183,3 +214,25 @@ def run(
         out_path.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(out_path, index=False)
     return df
+
+
+def ejecutar_punto_con_muestras(
+    experiment_cfg: SimConfig,
+    run_mc: bool = False,
+) -> tuple[dict[str, Any], dict[str, np.ndarray]]:
+    """Igual que `run(cfg)` para una configuración sin barrido, pero devuelve también las muestras.
+
+    Reproduce la misma siembra que `run` (SeedSequence(seed).spawn(1)[0]), así que la fila
+    devuelta coincide con `run(cfg).iloc[0]`.
+    """
+    cfg = deepcopy(experiment_cfg)
+    cfg.validate()
+    if cfg.experiment.sweep:
+        raise ValueError("ejecutar_punto_con_muestras no admite barridos")
+    child_ss = np.random.SeedSequence(cfg.experiment.seed).spawn(1)[0]
+    rng = np.random.default_rng(child_ss)
+    muestras: dict[str, np.ndarray] = {}
+    row = run_point(cfg, rng, run_mc=run_mc, muestras=muestras)
+    row["seed"] = cfg.experiment.seed
+    row["git_hash"] = _get_git_hash()
+    return row, muestras

@@ -63,3 +63,26 @@ def detect_ook(
     noise = rng.normal(0.0, np.sqrt(sigma2), size=tx_bits.shape)
     rx_current = tx_current + noise
     return (rx_current >= threshold).astype(np.int8)
+
+
+def componentes_ruido(
+    p_r: float,
+    cfg: SimConfig,
+    t_a_c: float | None = None,
+) -> dict[str, float]:
+    """Desglose de la varianza de ruido (A^2): shot de señal, shot de luz ambiental y térmico.
+
+    La suma de las tres componentes es igual a `noise_variance(p_r, cfg, t_a_c)[2]`.
+    """
+    rx = cfg.receiver
+    t_c = cfg.environment.temperature.t_a_c if t_a_c is None else t_a_c
+    b = rx.noise_bandwidth_hz
+    shot_senal = 2.0 * Q_ELECTRON * rx.responsivity_a_per_w * float(p_r) * b
+    shot_fondo = 2.0 * Q_ELECTRON * effective_i_bg(cfg) * b
+    termico = 4.0 * K_BOLTZMANN * (t_c + 273.15) * b / rx.r_f_ohm
+    return {
+        "shot_senal": float(shot_senal),
+        "shot_fondo": float(shot_fondo),
+        "termico": float(termico),
+        "total": float(shot_senal + shot_fondo + termico),
+    }

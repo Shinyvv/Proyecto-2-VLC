@@ -1,0 +1,124 @@
+{
+  "semilla": 42,
+  "git_hash": "0c4a75a",
+  "fecha": "2026-12-05T18:02:22+00:00",
+  "archivos": {
+    "e1_lognormal.csv": {
+      "clave": "E1",
+      "modo": "lognormal",
+      "bits": null,
+      "realizaciones": 1000,
+      "semilla": 42,
+      "filas": 39,
+      "segundos": 2.96
+    },
+    "e1_fixed.csv": {
+      "clave": "E1",
+      "modo": "fixed",
+      "bits": null,
+      "realizaciones": 1000,
+      "semilla": 42,
+      "filas": 39,
+      "segundos": 4.31
+    },
+    "e2_lognormal.csv": {
+      "clave": "E2",
+      "modo": "lognormal",
+      "bits": null,
+      "realizaciones": 300,
+      "semilla": 42,
+      "filas": 63,
+      "segundos": 1.46
+    },
+    "e2_fixed.csv": {
+      "clave": "E2",
+      "modo": "fixed",
+      "bits": null,
+      "realizaciones": 300,
+      "semilla": 42,
+      "filas": 63,
+      "segundos": 1.53
+    },
+    "e3.csv": {
+      "clave": "E3",
+      "modo": null,
+      "bits": null,
+      "realizaciones": 2000,
+      "semilla": 42,
+      "filas": 13,
+      "segundos": 2.0
+    },
+    "e4.csv": {
+      "clave": "E4",
+      "modo": null,
+      "bits": null,
+      "realizaciones": 500,
+      "semilla": 42,
+      "filas": 20,
+      "segundos": 0.72
+    },
+    "e5_lognormal.csv": {
+      "clave": "E5",
+      "modo": "lognormal",
+      "bits": null,
+      "realizaciones": 200,
+      "semilla": 42,
+      "filas": 304,
+      "segundos": 4.74
+    },
+    "e5_fixed.csv": {
+      "clave": "E5",
+      "modo": "fixed",
+      "bits": null,
+      "realizaciones": 200,
+      "semilla": 42,
+      "filas": 304,
+      "segundos": 4.7
+    },
+    "e6.csv": {
+      "clave": "E6",
+      "modo": null,
+      "bits": null,
+      "realizaciones": 2000,
+      "semilla": 42,
+      "filas": 5,
+      "segundos": 0.74
+    },
+    "wifi.csv": {
+      "clave": "WIFI",
+      "modo": null,
+      "bits": null,
+      "realizaciones": 1000,
+      "semilla": 42,
+      "filas": 42,
+      "segundos": 3.15
+    },
+    "mc_100000.csv": {
+      "clave": "MC",
+      "modo": null,
+      "bits": 100000,
+      "realizaciones": 1,
+      "semilla": 42,
+      "filas": 7,
+      "segundos": 0.02
+    },
+    "mc_1000000.csv": {
+      "clave": "MC",
+      "modo": null,
+      "bits": 1000000,
+      "realizaciones": 1,
+      "semilla": 42,
+      "filas": 7,
+      "segundos": 0.19
+    },
+    "mc_3000000.csv": {
+      "clave": "MC",
+      "modo": null,
+      "bits": 3000000,
+      "realizaciones": 1,
+      "semilla": 42,
+      "filas": 7,
+      "segundos": 0.54
+    }
+  }
+}

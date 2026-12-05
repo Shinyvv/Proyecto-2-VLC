@@ -13,6 +13,9 @@ from vlc.config import SimConfig, from_dict
 from vlc.receiver import effective_i_bg
 
 Level = Literal["error", "warning", "info"]
+Categoria = Literal["limite_fisico", "comportamiento_modelo", "precision_estadistica"]
+# Comportamientos no intuitivos que la interfaz explica con su tarjeta junto al dato afectado
+Comportamiento = Literal["polvo_fijo", "bloqueo", "fov"]
 
 DUST_MODES: dict[str, str] = {
     "fixed": "Fijo",
@@ -62,6 +65,9 @@ class Issue:
 
     level: Level
     message: str
+    campo: str | None = None  # campo de UIParams que provoca el aviso
+    categoria: Categoria | None = None
+    comportamiento: Comportamiento | None = None
 
 
 def params_from_config(cfg: SimConfig) -> UIParams:
@@ -122,7 +128,7 @@ def validate_params(cfg: SimConfig) -> list[Issue]:
     try:
         cfg.validate()
     except ValueError as exc:
-        issues.append(Issue("error", f"Configuración inválida: {exc}."))
+        issues.append(Issue("error", f"Configuración inválida: {exc}.", None, "limite_fisico"))
         return issues
 
     g = cfg.geometry
@@ -136,6 +142,7 @@ def validate_params(cfg: SimConfig) -> list[Issue]:
             "warning",
             f"El receptor ({g.rx_lateral_offset_m:.1f} m del LED) queda fuera de la nave "
             f"dibujada (±{half_room:.0f} m alrededor del LED).",
+            "lateral_offset_m", "limite_fisico",
         ))
     if angle > rx.fov_deg:
         issues.append(Issue(
@@ -143,6 +150,7 @@ def validate_params(cfg: SimConfig) -> list[Issue]:
             f"El LED queda fuera del campo de visión: ángulo de incidencia {angle:.1f}° > "
             f"FOV {rx.fov_deg:.0f}°. La potencia recibida es 0 y la BER vale 0.5. "
             "Aumenta el FOV o acerca el receptor.",
+            "lateral_offset_m", "limite_fisico",
         ))
     elif angle > cfg.transmitter.half_angle_deg:
         issues.append(Issue(
@@ -150,45 +158,52 @@ def validate_params(cfg: SimConfig) -> list[Issue]:
             f"El receptor está fuera del cono de media potencia del LED "
             f"({angle:.1f}° > {cfg.transmitter.half_angle_deg:.0f}°): recibe menos de la mitad "
             "de la intensidad del eje.",
+            "lateral_offset_m", "comportamiento_modelo",
         ))
     if env.dust.beta_per_m > 1.0 and env.dust.model != "beta":
         issues.append(Issue(
             "warning",
             f"β = {env.dust.beta_per_m:.2f} m⁻¹ es extremo (visibilidad de pocos metros); "
             "los experimentos usan β ≤ 0.5 m⁻¹.",
+            "beta_per_m", "limite_fisico",
         ))
     if env.dust.model == "fixed" and env.dust.beta_per_m > 0:
         issues.append(Issue(
             "info",
             "Con polvo **fijo** todas las realizaciones son iguales: el outage solo puede valer 0 o 1. "
             "Usa *lognormal* o *beta* para ver una probabilidad de interrupción gradual.",
+            "dust_model", "comportamiento_modelo", "polvo_fijo",
         ))
     if env.dust.model == "lognormal" and env.dust.sigma_ln == 0:
-        issues.append(Issue("info", "Lognormal con σ_ln = 0 equivale al modo fijo."))
+        issues.append(Issue("info", "Lognormal con σ_ln = 0 equivale al modo fijo.", "sigma_ln", "comportamiento_modelo"))
     if env.blockage.p_b > 0:
         issues.append(Issue(
             "info",
             f"Con bloqueo, la BER promedio vale ≈ 0.5 · p_b = {0.5 * env.blockage.p_b:.3f} por "
             "construcción (BER = 0.5 mientras está bloqueado). Para el bloqueo, la métrica "
             "informativa es el **outage**.",
+            "p_b", "comportamiento_modelo", "bloqueo",
         ))
     if env.temperature.t_a_c > 70.0 or env.temperature.t_a_c < 25.0:
         issues.append(Issue(
             "info",
             f"T_a = {env.temperature.t_a_c:.0f} °C está fuera del rango estudiado en E4 (25–70 °C); "
             "el modelo térmico lineal es solo orientativo allí.",
+            "t_a_c", "comportamiento_modelo",
         ))
     if cfg.experiment.n_realizations < 200:
         issues.append(Issue(
             "info",
             f"Con {cfg.experiment.n_realizations} realizaciones el intervalo de confianza del "
             "outage es ancho; usa ≥ 500 para conclusiones.",
+            "n_realizations", "precision_estadistica",
         ))
     if rx.scale_i_bg_with_fov and rx.fov_deg != rx.fov_ref_deg:
         issues.append(Issue(
             "info",
             f"I_bg efectiva = {effective_i_bg(cfg) * 1e3:.2f} mA (escalada por (sin FOV / sin "
             f"{rx.fov_ref_deg:.0f}°)²).",
+            "i_bg_ma", "comportamiento_modelo", "fov",
         ))
     return issues
 
