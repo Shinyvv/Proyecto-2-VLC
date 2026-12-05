@@ -60,6 +60,18 @@ PARAMETROS: dict[str, str] = {
     "seed": "semilla",
 }
 
+# Errores de SimConfig.validate (src/vlc/config.py) que puede provocar un control de Explorar:
+# primer término del mensaje del motor -> (parámetro de la API, mensaje para la UI)
+ERRORES_CONFIG: dict[str, tuple[str, str]] = {
+    "beta_per_m": ("beta_por_m", "β no puede ser negativo."),
+    "p_b": ("p_b", "La probabilidad de bloqueo p_b debe estar entre 0 y 1."),
+    "t_a_c": ("t_a_c", "La temperatura ambiente T_a está fuera del rango físico razonable."),
+    "fov_deg": ("fov_grados", "El FOV debe ser mayor que 0° y como mucho 90°."),
+    "p_t_25_w": ("p_t_w", "La potencia del LED P_t debe ser mayor que 0 W."),
+    "i_bg_a": ("i_bg_ma", "La corriente de fondo I_bg no puede ser negativa."),
+    "n_realizations": ("realizaciones", "El número de realizaciones debe ser mayor que 0."),
+}
+
 # Modelos de polvo: API -> motor
 MODELOS_POLVO: dict[str, str] = {"fijo": "fixed", "lognormal": "lognormal", "beta": "beta"}
 MODELOS_POLVO_INVERSO: dict[str, str] = {v: k for k, v in MODELOS_POLVO.items()}

@@ -97,6 +97,16 @@ def test_punto_invalido_devuelve_avisos(cliente, e0):
     assert cliente.post("/api/punto", json=dict(e0, modelo_polvo="otro")).status_code == 422
 
 
+def test_errores_del_motor_van_a_su_campo(cliente, e0):
+    # SimConfig.validate habla con nombres del motor; la API los asocia al control y en español
+    casos = {"beta_por_m": -1, "p_b": 1.5, "fov_grados": 0, "p_t_w": 0, "i_bg_ma": -1}
+    for campo, valor in casos.items():
+        r = cliente.post("/api/validar", json=dict(e0, **{campo: valor})).json()
+        errores = [a for a in r["avisos"] if a["nivel"] == "error"]
+        assert r["tiene_errores"] and errores[0]["campo"] == campo, campo
+        assert "Configuración inválida" not in errores[0]["mensaje"]
+
+
 def test_curva_y_distancia_segura(cliente, e0):
     r = cliente.post("/api/curva", json=e0).json()
     assert len(r["filas"]) == 15 and r["realizaciones_usadas"] == 300

@@ -15,6 +15,11 @@ export default defineConfig({
     strictPort: true,
     proxy: { '/api': 'http://127.0.0.1:8000' },
   },
+  build: {
+    // Uso local y con carga diferida: la escena 3D (three, R3F, drei) va en su propio fragmento de
+    // unos 960 kB y solo se pide al entrar en Explorar. El aviso por defecto (500 kB) no aporta aquí.
+    chunkSizeWarningLimit: 1100,
+  },
   test: {
     include: ['src/**/*.test.ts'],
   },

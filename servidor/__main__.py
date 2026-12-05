@@ -41,6 +41,8 @@ def main() -> None:
     uvicorn.run(
         "servidor.aplicacion:app", host=args.anfitrion, port=args.puerto, reload=args.recarga,
         reload_dirs=[str(servidor.RAIZ / c) for c in CARPETAS_RECARGA] if args.recarga else None,
+        # El proxy de Vite mantiene conexiones abiertas: sin límite, la recarga espera a que se cierren
+        timeout_graceful_shutdown=2 if args.recarga else None,
     )
 
 

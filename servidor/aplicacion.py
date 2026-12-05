@@ -24,7 +24,7 @@ from app.core.params import Issue, config_to_yaml, validate_params
 
 import servidor
 from servidor.cache import cache, clave_config
-from servidor.campos import ESTADOS, MODELOS_POLVO, MODELOS_POLVO_INVERSO, PARAMETROS, traducir_fila
+from servidor.campos import ERRORES_CONFIG, ESTADOS, MODELOS_POLVO, MODELOS_POLVO_INVERSO, PARAMETROS, traducir_fila
 from servidor.escenario import (
     ESCENARIOS_PARTIDA, EscenarioDesconocido, a_config, con_realizaciones, config_base, desde_config,
 )
@@ -58,7 +58,17 @@ app = FastAPI(title="Simulador de Enlace VLC Industrial", version=servidor.VERSI
 
 # --- Utilidades --------------------------------------------------------------------
 
+PREFIJO_CONFIG_INVALIDA = "Configuración inválida: "
+
+
 def _aviso(issue: Issue) -> Aviso:
+    # Los errores de SimConfig.validate llegan sin campo y con nombres del motor: se traducen y se
+    # asocian a su control para que la UI los muestre junto a él
+    if issue.campo is None and issue.message.startswith(PREFIJO_CONFIG_INVALIDA):
+        termino = issue.message[len(PREFIJO_CONFIG_INVALIDA):].split(" ", 1)[0]
+        if termino in ERRORES_CONFIG:
+            campo, mensaje = ERRORES_CONFIG[termino]
+            return Aviso(nivel=issue.level, mensaje=mensaje, campo=campo, categoria=issue.categoria)
     return Aviso(nivel=issue.level, mensaje=issue.message,
                  campo=PARAMETROS.get(issue.campo, issue.campo) if issue.campo else None,
                  categoria=issue.categoria, comportamiento=issue.comportamiento)
