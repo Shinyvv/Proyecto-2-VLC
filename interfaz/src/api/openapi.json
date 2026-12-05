@@ -1,0 +1,2315 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Simulador de Enlace VLC Industrial",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/salud": {
+   "get": {
+    "summary": "Salud",
+    "operationId": "salud_api_salud_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Salud"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/escenarios": {
+   "get": {
+    "summary": "Escenarios",
+    "operationId": "escenarios_api_escenarios_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/EscenarioInfo"
+         },
+         "type": "array",
+         "title": "Response Escenarios Api Escenarios Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/escenarios/{clave}/parametros": {
+   "get": {
+    "summary": "Parametros Escenario",
+    "operationId": "parametros_escenario_api_escenarios__clave__parametros_get",
+    "parameters": [
+     {
+      "name": "clave",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Clave"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ParametrosEscenario"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/validar": {
+   "post": {
+    "summary": "Validar",
+    "operationId": "validar_api_validar_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ParametrosEscenario"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RespuestaValidacion"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/geometria": {
+   "post": {
+    "summary": "Geometria",
+    "operationId": "geometria_api_geometria_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ParametrosEscenario"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Geometria"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/punto": {
+   "post": {
+    "summary": "Punto",
+    "operationId": "punto_api_punto_post",
+    "parameters": [
+     {
+      "name": "vista_previa",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Vista Previa"
+      }
+     },
+     {
+      "name": "formato",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^(json|csv)$",
+       "default": "json",
+       "title": "Formato"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ParametrosEscenario"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RespuestaPunto"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/curva": {
+   "post": {
+    "summary": "Curva",
+    "operationId": "curva_api_curva_post",
+    "parameters": [
+     {
+      "name": "formato",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^(json|csv)$",
+       "default": "json",
+       "title": "Formato"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ParametrosEscenario"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RespuestaCurva"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/region/diferencias": {
+   "post": {
+    "summary": "Region Diferencias",
+    "description": "En qué difiere el escenario de E5 (además de β y d). Si coincide, su punto se marca en el mapa.",
+    "operationId": "region_diferencias_api_region_diferencias_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ParametrosEscenario"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RespuestaDiferencias"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/configuracion/exportar": {
+   "post": {
+    "summary": "Exportar Configuracion",
+    "operationId": "exportar_configuracion_api_configuracion_exportar_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ParametrosEscenario"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/experimentos": {
+   "get": {
+    "summary": "Experimentos",
+    "operationId": "experimentos_api_experimentos_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ExperimentoInfo"
+         },
+         "type": "array",
+         "title": "Response Experimentos Api Experimentos Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/experimentos/{clave}": {
+   "get": {
+    "summary": "Experimento",
+    "operationId": "experimento_api_experimentos__clave__get",
+    "parameters": [
+     {
+      "name": "clave",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Clave"
+      }
+     },
+     {
+      "name": "modo_polvo",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "fijo",
+          "lognormal"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Modo Polvo"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResultadoTabla"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/validacion": {
+   "get": {
+    "summary": "Validacion",
+    "operationId": "validacion_api_validacion_get",
+    "parameters": [
+     {
+      "name": "bits",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 1000000,
+       "title": "Bits"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResultadoTabla"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/resultados/{nombre}": {
+   "get": {
+    "summary": "Resultado Csv",
+    "operationId": "resultado_csv_api_resultados__nombre__get",
+    "parameters": [
+     {
+      "name": "nombre",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Nombre"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/trabajos": {
+   "post": {
+    "summary": "Crear Trabajo",
+    "operationId": "crear_trabajo_api_trabajos_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SolicitudTrabajo"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TrabajoCreado"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/trabajos/{id_trabajo}": {
+   "get": {
+    "summary": "Estado Trabajo",
+    "operationId": "estado_trabajo_api_trabajos__id_trabajo__get",
+    "parameters": [
+     {
+      "name": "id_trabajo",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id Trabajo"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EstadoDeTrabajo"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Cancelar Trabajo",
+    "operationId": "cancelar_trabajo_api_trabajos__id_trabajo__delete",
+    "parameters": [
+     {
+      "name": "id_trabajo",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id Trabajo"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EstadoDeTrabajo"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/trabajos/{id_trabajo}/resultado": {
+   "get": {
+    "summary": "Resultado Trabajo",
+    "operationId": "resultado_trabajo_api_trabajos__id_trabajo__resultado_get",
+    "parameters": [
+     {
+      "name": "id_trabajo",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id Trabajo"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResultadoTabla"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/trabajos/{id_trabajo}/resultado.csv": {
+   "get": {
+    "summary": "Resultado Trabajo Csv",
+    "operationId": "resultado_trabajo_csv_api_trabajos__id_trabajo__resultado_csv_get",
+    "parameters": [
+     {
+      "name": "id_trabajo",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id Trabajo"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/trabajos/{id_trabajo}/eventos": {
+   "get": {
+    "summary": "Eventos Trabajo",
+    "description": "Progreso por SSE: eventos 'progreso' al cambiar y un evento 'fin' con el estado final.",
+    "operationId": "eventos_trabajo_api_trabajos__id_trabajo__eventos_get",
+    "parameters": [
+     {
+      "name": "id_trabajo",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id Trabajo"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Aviso": {
+    "properties": {
+     "nivel": {
+      "type": "string",
+      "enum": [
+       "error",
+       "warning",
+       "info"
+      ],
+      "title": "Nivel"
+     },
+     "mensaje": {
+      "type": "string",
+      "title": "Mensaje"
+     },
+     "campo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Campo"
+     },
+     "categoria": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "limite_fisico",
+         "comportamiento_modelo",
+         "precision_estadistica"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Categoria"
+     },
+     "comportamiento": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "polvo_fijo",
+         "bloqueo",
+         "fov"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Comportamiento"
+     }
+    },
+    "type": "object",
+    "required": [
+     "nivel",
+     "mensaje"
+    ],
+    "title": "Aviso"
+   },
+   "Diferencia": {
+    "properties": {
+     "campo": {
+      "type": "string",
+      "title": "Campo"
+     },
+     "valor": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Valor"
+     },
+     "referencia": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Referencia"
+     }
+    },
+    "type": "object",
+    "required": [
+     "campo",
+     "valor",
+     "referencia"
+    ],
+    "title": "Diferencia"
+   },
+   "DistanciaSegura": {
+    "properties": {
+     "distancia_m": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Distancia M"
+     },
+     "estado": {
+      "type": "string",
+      "enum": [
+       "cruce",
+       "corte_fov",
+       "todo_seguro",
+       "nada_seguro"
+      ],
+      "title": "Estado"
+     }
+    },
+    "type": "object",
+    "required": [
+     "distancia_m",
+     "estado"
+    ],
+    "title": "DistanciaSegura"
+   },
+   "DistribucionSnr": {
+    "properties": {
+     "bordes_db": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Bordes Db"
+     },
+     "conteos": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Conteos"
+     },
+     "n_cero": {
+      "type": "integer",
+      "title": "N Cero",
+      "description": "Realizaciones con SNR = 0 (bloqueo o fuera del FOV)"
+     },
+     "n_total": {
+      "type": "integer",
+      "title": "N Total"
+     },
+     "n_bajo_umbral": {
+      "type": "integer",
+      "title": "N Bajo Umbral"
+     },
+     "umbral_db": {
+      "type": "number",
+      "title": "Umbral Db"
+     },
+     "percentiles_db": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Percentiles Db"
+     }
+    },
+    "type": "object",
+    "required": [
+     "bordes_db",
+     "conteos",
+     "n_cero",
+     "n_total",
+     "n_bajo_umbral",
+     "umbral_db",
+     "percentiles_db"
+    ],
+    "title": "DistribucionSnr"
+   },
+   "EscenarioInfo": {
+    "properties": {
+     "clave": {
+      "type": "string",
+      "title": "Clave"
+     },
+     "etiqueta": {
+      "type": "string",
+      "title": "Etiqueta"
+     },
+     "descripcion": {
+      "type": "string",
+      "title": "Descripcion"
+     },
+     "resumen_barrido": {
+      "type": "string",
+      "title": "Resumen Barrido"
+     },
+     "es_escenario_partida": {
+      "type": "boolean",
+      "title": "Es Escenario Partida"
+     }
+    },
+    "type": "object",
+    "required": [
+     "clave",
+     "etiqueta",
+     "descripcion",
+     "resumen_barrido",
+     "es_escenario_partida"
+    ],
+    "title": "EscenarioInfo"
+   },
+   "EstadoDeTrabajo": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "estado": {
+      "type": "string",
+      "enum": [
+       "en_cola",
+       "en_curso",
+       "cancelando",
+       "terminado",
+       "cancelado",
+       "error"
+      ],
+      "title": "Estado"
+     },
+     "completados": {
+      "type": "integer",
+      "title": "Completados"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "segundos": {
+      "type": "number",
+      "title": "Segundos"
+     },
+     "restante_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Restante S"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "estado",
+     "completados",
+     "total",
+     "segundos",
+     "restante_s"
+    ],
+    "title": "EstadoDeTrabajo"
+   },
+   "EstadoEnlace": {
+    "properties": {
+     "ber": {
+      "type": "string",
+      "enum": [
+       "cumple",
+       "atencion",
+       "no_cumple"
+      ],
+      "title": "Ber"
+     },
+     "outage": {
+      "type": "string",
+      "enum": [
+       "cumple",
+       "atencion",
+       "no_cumple"
+      ],
+      "title": "Outage"
+     },
+     "enlace": {
+      "type": "string",
+      "enum": [
+       "cumple",
+       "atencion",
+       "no_cumple"
+      ],
+      "title": "Enlace",
+      "description": "El peor de los dos"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ber",
+     "outage",
+     "enlace"
+    ],
+    "title": "EstadoEnlace"
+   },
+   "ExperimentoInfo": {
+    "properties": {
+     "clave": {
+      "type": "string",
+      "title": "Clave"
+     },
+     "titulo": {
+      "type": "string",
+      "title": "Titulo"
+     },
+     "factor": {
+      "type": "string",
+      "title": "Factor"
+     },
+     "frase": {
+      "type": "string",
+      "title": "Frase"
+     },
+     "preset": {
+      "type": "string",
+      "title": "Preset"
+     },
+     "usa_modo_polvo": {
+      "type": "boolean",
+      "title": "Usa Modo Polvo"
+     },
+     "realizaciones_defecto": {
+      "type": "integer",
+      "title": "Realizaciones Defecto"
+     },
+     "configuracion": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Configuracion"
+     },
+     "precalculos": {
+      "items": {
+       "$ref": "#/components/schemas/Precalculo"
+      },
+      "type": "array",
+      "title": "Precalculos"
+     }
+    },
+    "type": "object",
+    "required": [
+     "clave",
+     "titulo",
+     "factor",
+     "frase",
+     "preset",
+     "usa_modo_polvo",
+     "realizaciones_defecto",
+     "configuracion",
+     "precalculos"
+    ],
+    "title": "ExperimentoInfo"
+   },
+   "FilaResultado": {
+    "properties": {
+     "experimento": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Experimento"
+     },
+     "caso": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Caso"
+     },
+     "distancia_m": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Distancia M"
+     },
+     "desplazamiento_m": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Desplazamiento M"
+     },
+     "fov_grados": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fov Grados"
+     },
+     "modelo_polvo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Modelo Polvo"
+     },
+     "beta_por_m": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Beta Por M"
+     },
+     "beta_muestreada_media": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Beta Muestreada Media"
+     },
+     "p_b": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "P B"
+     },
+     "fraccion_bloqueada": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fraccion Bloqueada"
+     },
+     "t_a_c": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "T A C"
+     },
+     "t_j_c": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "T J C"
+     },
+     "p_r_w_media": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "P R W Media"
+     },
+     "snr_lineal_media": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Snr Lineal Media"
+     },
+     "snr_db_media": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Snr Db Media"
+     },
+     "ber_media": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ber Media"
+     },
+     "ber_desv": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ber Desv"
+     },
+     "outage": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Outage"
+     },
+     "outage_ic_inf": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Outage Ic Inf"
+     },
+     "outage_ic_sup": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Outage Ic Sup"
+     },
+     "ber_mc": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ber Mc"
+     },
+     "errores_mc": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Errores Mc"
+     },
+     "ber_mc_ic_inf": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ber Mc Ic Inf"
+     },
+     "ber_mc_ic_sup": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ber Mc Ic Sup"
+     },
+     "wifi_perdida_trayecto_db": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wifi Perdida Trayecto Db"
+     },
+     "wifi_snr_db_media": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wifi Snr Db Media"
+     },
+     "wifi_ber_media": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wifi Ber Media"
+     },
+     "wifi_outage": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wifi Outage"
+     },
+     "wifi_outage_ic_inf": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wifi Outage Ic Inf"
+     },
+     "wifi_outage_ic_sup": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wifi Outage Ic Sup"
+     },
+     "semilla": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Semilla"
+     },
+     "git_hash": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Git Hash"
+     }
+    },
+    "type": "object",
+    "title": "FilaResultado",
+    "description": "Una fila de resultados (un punto). Los campos ausentes en un cálculo valen None."
+   },
+   "Geometria": {
+    "properties": {
+     "tx": {
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "type": "array",
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Tx"
+     },
+     "rx": {
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "type": "array",
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Rx"
+     },
+     "nave": {
+      "$ref": "#/components/schemas/Nave"
+     },
+     "dz_m": {
+      "type": "number",
+      "title": "Dz M"
+     },
+     "desplazamiento_m": {
+      "type": "number",
+      "title": "Desplazamiento M"
+     },
+     "distancia_m": {
+      "type": "number",
+      "title": "Distancia M"
+     },
+     "phi_grados": {
+      "type": "number",
+      "title": "Phi Grados"
+     },
+     "psi_grados": {
+      "type": "number",
+      "title": "Psi Grados"
+     },
+     "semiangulo_grados": {
+      "type": "number",
+      "title": "Semiangulo Grados"
+     },
+     "fov_grados": {
+      "type": "number",
+      "title": "Fov Grados"
+     },
+     "dentro_fov": {
+      "type": "boolean",
+      "title": "Dentro Fov"
+     },
+     "dentro_cono": {
+      "type": "boolean",
+      "title": "Dentro Cono"
+     },
+     "h0": {
+      "type": "number",
+      "title": "H0"
+     },
+     "radio_huella_m": {
+      "type": "number",
+      "title": "Radio Huella M"
+     },
+     "radio_fov_m": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Radio Fov M",
+      "description": "None si FOV = 90° (sin límite)"
+     },
+     "corte_fov_m": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Corte Fov M",
+      "description": "Distancia a la que el LED sale del FOV"
+     },
+     "beta_nominal_por_m": {
+      "type": "number",
+      "title": "Beta Nominal Por M"
+     },
+     "particulas_polvo": {
+      "type": "integer",
+      "title": "Particulas Polvo"
+     },
+     "opacidad_polvo": {
+      "type": "number",
+      "title": "Opacidad Polvo"
+     },
+     "opacidad_obstaculo": {
+      "type": "number",
+      "title": "Opacidad Obstaculo"
+     },
+     "t_j_c": {
+      "type": "number",
+      "title": "T J C"
+     },
+     "p_t_efectiva_w": {
+      "type": "number",
+      "title": "P T Efectiva W"
+     },
+     "i_bg_efectiva_ma": {
+      "type": "number",
+      "title": "I Bg Efectiva Ma"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tx",
+     "rx",
+     "nave",
+     "dz_m",
+     "desplazamiento_m",
+     "distancia_m",
+     "phi_grados",
+     "psi_grados",
+     "semiangulo_grados",
+     "fov_grados",
+     "dentro_fov",
+     "dentro_cono",
+     "h0",
+     "radio_huella_m",
+     "beta_nominal_por_m",
+     "particulas_polvo",
+     "opacidad_polvo",
+     "opacidad_obstaculo",
+     "t_j_c",
+     "p_t_efectiva_w",
+     "i_bg_efectiva_ma"
+    ],
+    "title": "Geometria"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Nave": {
+    "properties": {
+     "largo_m": {
+      "type": "number",
+      "title": "Largo M"
+     },
+     "ancho_m": {
+      "type": "number",
+      "title": "Ancho M"
+     },
+     "alto_m": {
+      "type": "number",
+      "title": "Alto M"
+     }
+    },
+    "type": "object",
+    "required": [
+     "largo_m",
+     "ancho_m",
+     "alto_m"
+    ],
+    "title": "Nave"
+   },
+   "ParametrosEscenario": {
+    "properties": {
+     "escenario": {
+      "type": "string",
+      "title": "Escenario",
+      "description": "Preset base (plantilla de los parámetros no expuestos)",
+      "default": "E0"
+     },
+     "modelo_polvo": {
+      "type": "string",
+      "enum": [
+       "fijo",
+       "lognormal",
+       "beta"
+      ],
+      "title": "Modelo Polvo",
+      "default": "fijo"
+     },
+     "beta_por_m": {
+      "type": "number",
+      "title": "Beta Por M",
+      "default": 0.0
+     },
+     "sigma_ln": {
+      "type": "number",
+      "title": "Sigma Ln",
+      "default": 0.35
+     },
+     "beta_max_por_m": {
+      "type": "number",
+      "title": "Beta Max Por M",
+      "default": 1.5
+     },
+     "p_b": {
+      "type": "number",
+      "title": "P B",
+      "default": 0.0
+     },
+     "t_a_c": {
+      "type": "number",
+      "title": "T A C",
+      "default": 25.0
+     },
+     "fov_grados": {
+      "type": "number",
+      "title": "Fov Grados",
+      "default": 60.0
+     },
+     "distancia_m": {
+      "type": "number",
+      "title": "Distancia M",
+      "default": 4.0
+     },
+     "p_t_w": {
+      "type": "number",
+      "title": "P T W",
+      "default": 1.0
+     },
+     "i_bg_ma": {
+      "type": "number",
+      "title": "I Bg Ma",
+      "default": 1.0
+     },
+     "realizaciones": {
+      "type": "integer",
+      "maximum": 20000.0,
+      "minimum": 1.0,
+      "title": "Realizaciones",
+      "default": 1000
+     },
+     "semilla": {
+      "type": "integer",
+      "maximum": 2147483647.0,
+      "minimum": 0.0,
+      "title": "Semilla",
+      "default": 42
+     }
+    },
+    "type": "object",
+    "title": "ParametrosEscenario",
+    "description": "Valores de los controles de Explorar. Los rangos se comprueban en /api/validar."
+   },
+   "Perdidas": {
+    "properties": {
+     "p_t25_dbm": {
+      "type": "number",
+      "title": "P T25 Dbm"
+     },
+     "termico_db": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Termico Db"
+     },
+     "geometrico_db": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Geometrico Db"
+     },
+     "concentrador_db": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Concentrador Db"
+     },
+     "filtro_db": {
+      "type": "number",
+      "title": "Filtro Db"
+     },
+     "polvo_db": {
+      "type": "number",
+      "title": "Polvo Db"
+     },
+     "p_r_dbm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "P R Dbm"
+     },
+     "fuera_fov": {
+      "type": "boolean",
+      "title": "Fuera Fov"
+     }
+    },
+    "type": "object",
+    "required": [
+     "p_t25_dbm",
+     "termico_db",
+     "geometrico_db",
+     "concentrador_db",
+     "filtro_db",
+     "polvo_db",
+     "p_r_dbm",
+     "fuera_fov"
+    ],
+    "title": "Perdidas",
+    "description": "Cascada en dB sobre el estado nominal (β medio, sin bloqueo)."
+   },
+   "Precalculo": {
+    "properties": {
+     "archivo": {
+      "type": "string",
+      "title": "Archivo"
+     },
+     "modo_polvo": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "fijo",
+         "lognormal"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Modo Polvo"
+     },
+     "bits": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bits"
+     },
+     "realizaciones": {
+      "type": "integer",
+      "title": "Realizaciones"
+     },
+     "semilla": {
+      "type": "integer",
+      "title": "Semilla"
+     },
+     "filas": {
+      "type": "integer",
+      "title": "Filas"
+     },
+     "segundos": {
+      "type": "number",
+      "title": "Segundos"
+     }
+    },
+    "type": "object",
+    "required": [
+     "archivo",
+     "modo_polvo",
+     "bits",
+     "realizaciones",
+     "semilla",
+     "filas",
+     "segundos"
+    ],
+    "title": "Precalculo"
+   },
+   "RespuestaCurva": {
+    "properties": {
+     "filas": {
+      "items": {
+       "$ref": "#/components/schemas/FilaResultado"
+      },
+      "type": "array",
+      "title": "Filas"
+     },
+     "realizaciones_usadas": {
+      "type": "integer",
+      "title": "Realizaciones Usadas"
+     },
+     "corte_fov_m": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Corte Fov M"
+     },
+     "distancia_maxima_segura": {
+      "$ref": "#/components/schemas/DistanciaSegura"
+     },
+     "tiempo_ms": {
+      "type": "number",
+      "title": "Tiempo Ms"
+     },
+     "en_cache": {
+      "type": "boolean",
+      "title": "En Cache"
+     }
+    },
+    "type": "object",
+    "required": [
+     "filas",
+     "realizaciones_usadas",
+     "corte_fov_m",
+     "distancia_maxima_segura",
+     "tiempo_ms",
+     "en_cache"
+    ],
+    "title": "RespuestaCurva"
+   },
+   "RespuestaDiferencias": {
+    "properties": {
+     "coincide": {
+      "type": "boolean",
+      "title": "Coincide"
+     },
+     "diferencias": {
+      "items": {
+       "$ref": "#/components/schemas/Diferencia"
+      },
+      "type": "array",
+      "title": "Diferencias"
+     }
+    },
+    "type": "object",
+    "required": [
+     "coincide",
+     "diferencias"
+    ],
+    "title": "RespuestaDiferencias"
+   },
+   "RespuestaPunto": {
+    "properties": {
+     "metricas": {
+      "$ref": "#/components/schemas/FilaResultado"
+     },
+     "estado": {
+      "$ref": "#/components/schemas/EstadoEnlace"
+     },
+     "snr_umbral_db": {
+      "type": "number",
+      "title": "Snr Umbral Db"
+     },
+     "margen_nominal_db": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Margen Nominal Db"
+     },
+     "perdidas": {
+      "$ref": "#/components/schemas/Perdidas"
+     },
+     "ruido": {
+      "$ref": "#/components/schemas/Ruido"
+     },
+     "distribucion": {
+      "$ref": "#/components/schemas/DistribucionSnr"
+     },
+     "realizaciones_usadas": {
+      "type": "integer",
+      "title": "Realizaciones Usadas"
+     },
+     "vista_previa": {
+      "type": "boolean",
+      "title": "Vista Previa"
+     },
+     "tiempo_ms": {
+      "type": "number",
+      "title": "Tiempo Ms"
+     },
+     "en_cache": {
+      "type": "boolean",
+      "title": "En Cache"
+     }
+    },
+    "type": "object",
+    "required": [
+     "metricas",
+     "estado",
+     "snr_umbral_db",
+     "margen_nominal_db",
+     "perdidas",
+     "ruido",
+     "distribucion",
+     "realizaciones_usadas",
+     "vista_previa",
+     "tiempo_ms",
+     "en_cache"
+    ],
+    "title": "RespuestaPunto"
+   },
+   "RespuestaValidacion": {
+    "properties": {
+     "avisos": {
+      "items": {
+       "$ref": "#/components/schemas/Aviso"
+      },
+      "type": "array",
+      "title": "Avisos"
+     },
+     "tiene_errores": {
+      "type": "boolean",
+      "title": "Tiene Errores"
+     }
+    },
+    "type": "object",
+    "required": [
+     "avisos",
+     "tiene_errores"
+    ],
+    "title": "RespuestaValidacion"
+   },
+   "ResultadoTabla": {
+    "properties": {
+     "filas": {
+      "items": {
+       "$ref": "#/components/schemas/FilaResultado"
+      },
+      "type": "array",
+      "title": "Filas"
+     },
+     "precalculado": {
+      "type": "boolean",
+      "title": "Precalculado"
+     },
+     "realizaciones": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Realizaciones"
+     },
+     "semilla": {
+      "type": "integer",
+      "title": "Semilla"
+     },
+     "segundos": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Segundos"
+     },
+     "archivo_csv": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Archivo Csv",
+      "description": "Ruta para descargar el CSV con nombres originales"
+     }
+    },
+    "type": "object",
+    "required": [
+     "filas",
+     "precalculado",
+     "realizaciones",
+     "semilla",
+     "segundos"
+    ],
+    "title": "ResultadoTabla"
+   },
+   "Ruido": {
+    "properties": {
+     "shot_senal": {
+      "type": "number",
+      "title": "Shot Senal"
+     },
+     "shot_fondo": {
+      "type": "number",
+      "title": "Shot Fondo"
+     },
+     "termico": {
+      "type": "number",
+      "title": "Termico"
+     },
+     "total": {
+      "type": "number",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "shot_senal",
+     "shot_fondo",
+     "termico",
+     "total"
+    ],
+    "title": "Ruido",
+    "description": "Varianzas de ruido (A²) sobre el estado nominal."
+   },
+   "Salud": {
+    "properties": {
+     "estado": {
+      "type": "string",
+      "const": "ok",
+      "title": "Estado"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     }
+    },
+    "type": "object",
+    "required": [
+     "estado",
+     "version"
+    ],
+    "title": "Salud"
+   },
+   "SolicitudTrabajo": {
+    "properties": {
+     "tipo": {
+      "type": "string",
+      "enum": [
+       "experimento",
+       "validacion",
+       "region"
+      ],
+      "title": "Tipo"
+     },
+     "clave": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Clave",
+      "description": "Experimento (E1..E6, WIFI) si tipo = experimento"
+     },
+     "modo_polvo": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "fijo",
+         "lognormal"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Modo Polvo"
+     },
+     "realizaciones": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 20000.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Realizaciones"
+     },
+     "semilla": {
+      "type": "integer",
+      "maximum": 2147483647.0,
+      "minimum": 0.0,
+      "title": "Semilla",
+      "default": 42
+     },
+     "bits": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10000000.0,
+        "minimum": 1000.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bits",
+      "description": "Bits por punto (validación)"
+     },
+     "parametros": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ParametrosEscenario"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Escenario (tipo = region)"
+     }
+    },
+    "type": "object",
+    "required": [
+     "tipo"
+    ],
+    "title": "SolicitudTrabajo",
+    "description": "Recalcular un experimento, la validación Monte Carlo o la región del escenario actual."
+   },
+   "TrabajoCreado": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "total"
+    ],
+    "title": "TrabajoCreado"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}

@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/* Tema único: oscuro. <html class="dark"> activa también las variantes dark: de shadcn. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Tokens del tema oscuro (docs/rediseno/fase1_diseno.md, sección 2).
+ * Los mismos valores están en src/tema/tokens.ts para la escena 3D y Plotly;
+ * src/tema/tokens.test.ts comprueba que no se desincronizan.
+ */
+:root {
+  /* Base (variables shadcn) */
+  --background: #060608;
+  --foreground: #f4f4f5;
+  --card: rgb(255 255 255 / 0.04);
+  --card-foreground: #f4f4f5;
+  --popover: #111115;
+  --popover-foreground: #f4f4f5;
+  --primary: #f4f4f5;
+  --primary-foreground: #0a0a0c;
+  --secondary: rgb(255 255 255 / 0.07);
+  --secondary-foreground: #f4f4f5;
+  --muted: rgb(255 255 255 / 0.05);
+  --muted-foreground: #a1a1aa;
+  --accent: rgb(255 255 255 / 0.09);
+  --accent-foreground: #f4f4f5;
+  --destructive: #f87171;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.12);
+  /* shadcn pinta el foco con ring/50: 0.9 da el anillo del 45 % del diseño (contraste 4.3:1) */
+  --ring: rgb(255 255 255 / 0.9);
+  --radius: 0.75rem;
+
+  /* Series de gráficos */
+  --chart-1: #4b93f0;
+  --chart-2: #f07a45;
+  --chart-3: #2ec48d;
+  --chart-4: #f0b020;
+  --chart-5: #ec8ab0;
+  --chart-6: #3aa83a;
+  --chart-7: #8b7cf0;
+  --chart-8: #ef6464;
+
+  /* Estado (siempre con icono y texto) */
+  --cumple: #3ccf7a;
+  --atencion: #f5b93d;
+  --no-cumple: #f87171;
+
+  /* Factores */
+  --factor-geometria: #4b93f0;
+  --factor-polvo: #c9a67a;
+  --factor-bloqueo: #ec8ab0;
+  --factor-temperatura: #ff8a65;
+  --factor-combinado: #b4b4bd;
+
+  /* Extras del proyecto */
+  --texto-tenue: #8b8b94;
+  --borde-fuerte: rgb(255 255 255 / 0.14);
+  --lienzo: #08080b;
+
+  /* Barra lateral de shadcn (no se usa; apunta a la base para que nada desentone) */
+  --sidebar: var(--popover);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+
+  --color-cumple: var(--cumple);
+  --color-atencion: var(--atencion);
+  --color-no-cumple: var(--no-cumple);
+
+  --color-factor-geometria: var(--factor-geometria);
+  --color-factor-polvo: var(--factor-polvo);
+  --color-factor-bloqueo: var(--factor-bloqueo);
+  --color-factor-temperatura: var(--factor-temperatura);
+  --color-factor-combinado: var(--factor-combinado);
+
+  --color-texto-tenue: var(--texto-tenue);
+  --color-borde-fuerte: var(--borde-fuerte);
+  --color-lienzo: var(--lienzo);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radios: sm 8, md 10, lg 12, xl 16 */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --shadow-flotante: 0 24px 64px -16px rgb(0 0 0 / 0.7);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-size: 16px;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+@layer components {
+  /* Etiqueta de bloque: GEOMETRIA, EXPERIMENTO · E3 (Geist Mono 11 px, mayúsculas) */
+  .etiqueta-bloque {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--texto-tenue);
+  }
+  /* Cifras alineadas en tablas, controles y KPI */
+  .cifra {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
