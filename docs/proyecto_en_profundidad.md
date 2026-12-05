@@ -134,7 +134,7 @@ Controles (sidebar)  ──►  session_state  ──►  UIParams
                  Escenario                 Enlace, Comparación        Barridos, Validación
 ```
 
-> ⚠️ **Hallazgo clave para UX:** las pestañas **Barridos** y **Validación** NO usan los parámetros de la barra lateral (salvo la semilla). Usan los YAML de cada experimento. La interfaz actual no lo comunica con suficiente fuerza (ver §21).
+> **Hallazgo clave para UX:** las pestañas **Barridos** y **Validación** NO usan los parámetros de la barra lateral (salvo la semilla). Usan los YAML de cada experimento. La interfaz actual no lo comunica con suficiente fuerza (ver §21).
 
 ### 2.4 Dependencias
 
@@ -427,7 +427,7 @@ Descubre `config/experiments/e*.yaml`, crea `PresetInfo(key, label, description,
 
 ### 9.1 Estructura actual (de arriba abajo)
 
-1. **🎤 Modo presentación** (toggle).
+1. **Modo presentación** (con icono de micrófono) (toggle).
 2. **Experimento (preset)** (selectbox E0–E6) + resumen del barrido (caption) + botón **↺ Restablecer a referencia (E0)**.
 3. **Polvo**
    - Radio *Fijo / Lognormal / Beta*.
@@ -436,7 +436,7 @@ Descubre `config/experiments/e*.yaml`, crea `PresetInfo(key, label, description,
 4. **Bloqueo y temperatura**: p_b (0–1, paso 0.01), T_a (−10–85 °C).
 5. **Geometría y receptor**: FOV (10–90°); radio *Distancia d / Desplazamiento lateral*; slider correspondiente; caption "Techo 5 m · receptor a 1 m · separación vertical 4 m".
 6. **Transmisor, ruido y simulación** (desplegable, oculto en presentación): P_t (0.1–5 W), I_bg (0–10 mA), realizaciones (100…5000), semilla.
-7. Divisor + **⬇ Exportar configuración (YAML)** (deshabilitado si hay error).
+7. Divisor + **Exportar configuración (YAML)** (deshabilitado si hay error).
 
 Todos los controles tienen tooltip `help` con explicación física (§22.2).
 
@@ -474,7 +474,7 @@ Hacer **visible la geometría y el entorno**: dónde está el LED, el receptor, 
 ### 10.2 Contenido
 
 1. **Fila de 5 métricas** (`st.metric`): Distancia d · Ángulo de incidencia ψ · FOV · Polvo β̄ (tooltip con `exp(−β·d)`) · Bloqueo p_b.
-2. **Error** si ψ > FOV: "⛔ El rayo llega con ψ = … > FOV = …: el receptor no ve al LED."
+2. **Error** si ψ > FOV: "(emoji de prohibido) El rayo llega con ψ = … > FOV = …: el receptor no ve al LED."
 3. **Vista lateral** (izquierda, 1.35 de ancho):
    - Neblina + partículas de polvo (densidad/opacidad ∝ β).
    - Cono del LED (amarillo, discontinuo, relleno suave).
@@ -516,7 +516,7 @@ Responder **"¿funciona el enlace en este punto?"** y **"¿cómo cambia con la d
 | Probabilidad de interrupción | "0.017" | IC 95 % [a, b] | ok / warn / bad |
 | Potencia recibida promedio | "4.89 µW" | "−23.1 dBm" | neutral |
 
-Cada tarjeta: borde izquierdo de color + fondo tenue + **icono y texto** ("✅ Cumple", "⚠️ Atención", "⛔ No cumple") — no depende solo del color. Tooltip vía atributo `title` (no accesible en táctil/teclado).
+Cada tarjeta: borde izquierdo de color + fondo tenue + **icono y texto** ("Cumple", "Atención", "No cumple", cada uno con su emoji) — no depende solo del color. Tooltip vía atributo `title` (no accesible en táctil/teclado).
 
 ### 11.3 Notas contextuales
 
@@ -532,7 +532,7 @@ Figura de **3 paneles** (sin doble eje): BER (log) · Outage (con barras IC) · 
 
 ### 11.5 Tabla/CSV
 
-Botón "⬇ Datos de las curvas (CSV)".
+Botón "Datos de las curvas (CSV)".
 
 ### 11.6 Desplegable "¿Por qué la referencia E0 cambia con el FOV?"
 
@@ -644,7 +644,7 @@ Demostrar que el código del detector OOK es correcto: la BER contada bit a bit 
 ### 14.4 Oportunidades
 
 - Agrupar Validación en una sección "Método / Rigor" junto con supuestos (`docs/assumptions.md`) y referencias.
-- Resultado tipo "veredicto" visual (7/7 ✓) más destacado.
+- Resultado tipo "veredicto" visual (7/7 correctos) más destacado.
 
 ---
 
@@ -654,7 +654,7 @@ Demostrar que el código del detector OOK es correcto: la BER contada bit a bit 
 
 - **Categórica** (8 colores, orden fijo, versión clara/oscura, apta para daltonismo): azul `#2a78d6`, naranja `#eb6834`, verde `#1baf7a`, amarillo `#eda100`, rosa `#e87ba4`, verde oscuro `#008300`, violeta `#6250d6`, rojo `#e34948`.
   - Uso semántico de facto: azul = VLC / FOV / serie principal; naranja = Wi-Fi / serie 2; amarillo = LED.
-- **Estado** (reservados, siempre con icono + texto): ok `#0ca30c` ✅ Cumple · warn `#fab219` ⚠️ Atención · bad `#d03b3b` ⛔ No cumple.
+- **Estado** (reservados, siempre con icono + texto): ok `#0ca30c` Cumple · warn `#fab219` Atención · bad `#d03b3b` No cumple.
 - **Secuencial azul** (7 pasos) para mapas de calor.
 - Polvo: marrón `#9c7a4f` (claro) / `#c9a67a` (oscuro).
 - Tintas: `ink`, `ink_secondary`, `muted`, `grid`, `axis`, `surface` con variante oscura.
@@ -681,7 +681,7 @@ HTML propio (`kpi_card`): borde izquierdo 8 px del color de estado, radio 12 px,
 
 - Ya existe un **mini design system** (tokens de color, estado triple, reglas de gráficos). Un rediseño debería formalizarlo (tokens CSS, componentes) en lugar de rehacerlo.
 - El "modo presentación" es en realidad un **segundo modo de producto** (narrativo, para proyector). Podría convertirse en un modo guiado paso a paso basado en el guion de 5 minutos del README.
-- Emojis como iconos (💡🏭📶📈📡✅🎤⬇↺) — funcionales pero inconsistentes; un set de iconos propio mejoraría el acabado.
+- Emojis como iconos (bombilla, fábrica, antena, gráfico, satélite, marca de verificación, micrófono, flechas) — funcionales pero inconsistentes; un set de iconos propio mejoraría el acabado.
 
 ---
 
@@ -695,7 +695,7 @@ HTML propio (`kpi_card`): borde izquierdo 8 px del color de estado, radio 12 px,
 ### 16.2 Presentación actual
 
 - `error` y `warning`: cajas arriba de las pestañas, siempre visibles.
-- `info`: agrupadas en un desplegable "ℹ️ Notas sobre el escenario actual (n)", ocultas en presentación.
+- `info`: agrupadas en un desplegable "Notas sobre el escenario actual (n)", ocultas en presentación.
 - Además, Enlace y Barridos repiten algunas notas localmente.
 
 ### 16.3 Fricciones
@@ -717,7 +717,7 @@ HTML propio (`kpi_card`): borde izquierdo 8 px del color de estado, radio 12 px,
 |---|---|---|
 | Configuración completa | Barra lateral | YAML (cargable con `load_config`) — deshabilitado si hay error |
 | Datos de cada vista | Botón en cada pestaña | CSV UTF-8 con BOM (Excel) |
-| Gráficos | Icono 📷 de la barra Plotly (affordance poco visible; se explica en el tooltip del botón CSV) | PNG escala 2 |
+| Gráficos | Icono de cámara de la barra Plotly (affordance poco visible; se explica en el tooltip del botón CSV) | PNG escala 2 |
 
 **Oportunidades:** importar YAML; exportar un "informe del escenario" (KPIs + figuras); enlace compartible con parámetros en la URL.
 
@@ -775,7 +775,7 @@ Resumen E0–E6 desde CSV, explorador `explore_vlc(...)` con ipywidgets, galerí
 | 4 | Barridos → E5 | No muestra el punto actual; parámetros del usuario ignorados |
 | 5 | Comparación | Duplica Enlace |
 | 6 | Validación | Bien, pero semilla en otro lugar |
-| 7 | Botones en cada pestaña + 📷 | PNG poco descubrible |
+| 7 | Botones en cada pestaña + icono de cámara | PNG poco descubrible |
 
 ---
 
@@ -828,7 +828,7 @@ Medido en este equipo (sin caché):
 
 ```
 ┌───────────────────────────────────────────────────────────────────────┐
-│ Barra superior: [Escenario de partida ▾ E0 • modificado ↺]  [Presentar ▶]  [Exportar ▾] │
+│ Barra superior: [Escenario de partida: E0 | modificado | restablecer]  [Presentar]  [Exportar] │
 ├───────────────┬───────────────────────────────────────────────────────┤
 │ Panel de      │  1. EXPLORAR (actual Escenario + Enlace + Comparación)  │
 │ escenario     │     ┌ Escena lateral (receptor arrastrable) ┐ ┌ KPIs: margen, BER, outage, P_r ┐ │
@@ -930,7 +930,7 @@ Principios:
 | info | T_a fuera de 25–70 | Fuera del rango de E4; modelo orientativo |
 | info | realizaciones < 200 | IC ancho; usa ≥ 500 |
 | info | FOV ≠ 60 con escalado | I_bg efectiva = … mA |
-| error (escena) | ψ > FOV | "⛔ El rayo llega con ψ = … > FOV …" |
+| error (escena) | ψ > FOV | "(emoji de prohibido) El rayo llega con ψ = … > FOV …" |
 | warning (validación) | < 100 errores MC | IC ancho; aumenta bits |
 
 ### 22.4 Columnas del DataFrame de resultados
