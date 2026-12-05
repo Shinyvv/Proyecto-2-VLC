@@ -72,6 +72,16 @@ ERRORES_CONFIG: dict[str, tuple[str, str]] = {
     "n_realizations": ("realizaciones", "El número de realizaciones debe ser mayor que 0."),
 }
 
+# Casos del desglose E6: etiqueta del informe (columna `case` del CSV) -> clave estable de la API.
+# El front pone el texto; los CSV descargables conservan la etiqueta del informe.
+CASOS_E6: dict[str, str] = {
+    "E0 Ref. (d=4m, FOV=90°)": "referencia",
+    "Solo Polvo (d=6m)": "solo_polvo",
+    "Solo Bloqueo (d=6m)": "solo_bloqueo",
+    "Solo Temp. (d=6m)": "solo_temperatura",
+    "E6 Combinado (d=6m)": "combinado",
+}
+
 # Modelos de polvo: API -> motor
 MODELOS_POLVO: dict[str, str] = {"fijo": "fixed", "lognormal": "lognormal", "beta": "beta"}
 MODELOS_POLVO_INVERSO: dict[str, str] = {v: k for k, v in MODELOS_POLVO.items()}
@@ -99,5 +109,7 @@ def traducir_fila(fila: dict[str, Any]) -> dict[str, Any]:
         valor = valor_json(valor)
         if clave == "dust_model" and isinstance(valor, str):
             valor = MODELOS_POLVO_INVERSO.get(valor, valor)
+        if clave == "case" and isinstance(valor, str):
+            valor = CASOS_E6.get(valor, valor)
         out[nombre] = valor
     return out

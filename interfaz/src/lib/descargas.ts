@@ -24,6 +24,13 @@ export async function descargarDesdeApi(ruta: string, cuerpo: unknown, nombre: s
   guardarBlob(await respuesta.blob(), nombre)
 }
 
+/** GET de un CSV ya preparado por la API (precalculado o resultado de un trabajo). */
+export async function descargarArchivo(ruta: string, nombre: string): Promise<void> {
+  const respuesta = await fetch(ruta)
+  if (!respuesta.ok) throw new Error(`La API respondió con el código ${respuesta.status}.`)
+  guardarBlob(await respuesta.blob(), nombre)
+}
+
 /** PNG a resolución x2 con el fondo del tema. Se omiten los elementos marcados con data-sin-png (botones). */
 export async function descargarPng(nodo: HTMLElement, nombre: string): Promise<void> {
   const url = await toPng(nodo, {

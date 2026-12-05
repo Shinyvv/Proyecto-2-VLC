@@ -128,6 +128,26 @@ def test_region_diferencias(cliente, e0):
     assert cliente.post("/api/region/diferencias", json=e5).json() == {"coincide": True, "diferencias": []}
 
 
+def test_region_diferencias_por_modo(cliente):
+    e5_fijo = dict(cliente.get("/api/escenarios/E5/parametros").json(), modelo_polvo="fijo")
+    assert not cliente.post("/api/region/diferencias", json=e5_fijo).json()["coincide"]
+    r = cliente.post("/api/region/diferencias?modo_polvo=fijo", json=e5_fijo).json()
+    assert r == {"coincide": True, "diferencias": []}
+    e5 = cliente.get("/api/escenarios/E5/parametros").json()
+    difs = cliente.post("/api/region/diferencias?modo_polvo=fijo", json=e5).json()["diferencias"]
+    assert difs == [{"campo": "modelo_polvo", "valor": "lognormal", "referencia": "fijo"}]
+
+
+def test_curva_analitica(cliente):
+    puntos = cliente.get("/api/validacion/curva-analitica?snr_db_min=5&snr_db_max=15&puntos=101").json()
+    assert len(puntos) == 101 and puntos[0]["snr_db"] == pytest.approx(5)
+    bers = [p["ber"] for p in puntos]
+    assert all(a > b for a, b in zip(bers, bers[1:]))  # Q(√SNR) decrece
+    cerca = min(puntos, key=lambda p: abs(p["ber"] - 1e-3))
+    assert cerca["snr_db"] == pytest.approx(9.8, abs=0.1)  # γth para BER 10⁻³
+    assert cliente.get("/api/validacion/curva-analitica?snr_db_min=10&snr_db_max=5").status_code == 422
+
+
 def test_exportar_yaml(cliente, e0):
     r = cliente.post("/api/configuracion/exportar", json=dict(e0, beta_por_m=0.15))
     assert config_from_yaml(r.text).environment.dust.beta_per_m == pytest.approx(0.15)
@@ -139,10 +159,12 @@ def test_experimentos_y_precalculados(cliente):
     lista = cliente.get("/api/experimentos").json()
     assert [e["clave"] for e in lista] == ["E1", "E2", "E3", "E4", "E5", "E6", "WIFI"]
     assert all(e["precalculos"] for e in lista)
+    assert all(e["snr_umbral_db"] == pytest.approx(9.8, abs=0.01) for e in lista)
     e1 = cliente.get("/api/experimentos/E1?modo_polvo=fijo").json()
     assert e1["precalculado"] and len(e1["filas"]) == 39 and e1["filas"][0]["modelo_polvo"] == "fijo"
     e6 = cliente.get("/api/experimentos/E6").json()
-    assert [f["caso"] for f in e6["filas"]][-1] == "E6 Combinado (d=6m)"
+    assert [f["caso"] for f in e6["filas"]] == ["referencia", "solo_polvo", "solo_bloqueo", "solo_temperatura", "combinado"]
+    assert "E6 Combinado (d=6m)" in cliente.get("/api/resultados/e6.csv").text  # el CSV conserva el informe
     assert len(cliente.get("/api/validacion?bits=100000").json()["filas"]) == 7
 
 
@@ -202,4 +224,7 @@ def test_trabajo_region_y_cancelacion(cliente, e0):
 def test_trabajo_invalido(cliente):
     assert cliente.post("/api/trabajos", json={"tipo": "experimento", "clave": "E9"}).status_code == 422
     assert cliente.post("/api/trabajos", json={"tipo": "region"}).status_code == 422
+    beta = cliente.get("/api/escenarios/E0/parametros").json() | {"modelo_polvo": "beta"}
+    r = cliente.post("/api/trabajos", json={"tipo": "region", "parametros": beta})
+    assert r.status_code == 422 and "Beta" in r.json()["detail"]
     assert cliente.get("/api/trabajos/noexiste").status_code == 404

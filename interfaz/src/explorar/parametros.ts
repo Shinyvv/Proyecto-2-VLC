@@ -81,7 +81,7 @@ export function distanciaDe(desplazamiento: number): number {
 
 // --- Cambios respecto del escenario -------------------------------------------------------------
 
-const ETIQUETAS: Record<CampoParametro, string> = {
+export const ETIQUETAS: Record<CampoParametro, string> = {
   modelo_polvo: 'Modelo de polvo',
   beta_por_m: 'β',
   sigma_ln: 'σ_ln',

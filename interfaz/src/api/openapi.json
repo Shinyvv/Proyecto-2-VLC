@@ -275,17 +275,39 @@
   "/api/region/diferencias": {
    "post": {
     "summary": "Region Diferencias",
-    "description": "En qué difiere el escenario de E5 (además de β y d). Si coincide, su punto se marca en el mapa.",
+    "description": "En qué difiere el escenario del mapa E5 (además de β y d). Si coincide, su punto se marca en el mapa.\n\n`modo_polvo` elige el mapa con el que se compara (por defecto, lognormal, como en el informe).",
     "operationId": "region_diferencias_api_region_diferencias_post",
+    "parameters": [
+     {
+      "name": "modo_polvo",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "fijo",
+          "lognormal"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Modo Polvo"
+      }
+     }
+    ],
     "requestBody": {
+     "required": true,
      "content": {
       "application/json": {
        "schema": {
         "$ref": "#/components/schemas/ParametrosEscenario"
        }
       }
-     },
-     "required": true
+     }
     },
     "responses": {
      "200": {
@@ -453,6 +475,75 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/ResultadoTabla"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/validacion/curva-analitica": {
+   "get": {
+    "summary": "Curva Analitica",
+    "description": "BER = Q(√SNR) continua entre dos SNR (dB), para dibujarla junto a los puntos Monte Carlo.",
+    "operationId": "curva_analitica_api_validacion_curva_analitica_get",
+    "parameters": [
+     {
+      "name": "snr_db_min",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "maximum": 60,
+       "minimum": -20,
+       "title": "Snr Db Min"
+      }
+     },
+     {
+      "name": "snr_db_max",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "maximum": 60,
+       "minimum": -20,
+       "title": "Snr Db Max"
+      }
+     },
+     {
+      "name": "puntos",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "minimum": 2,
+       "default": 200,
+       "title": "Puntos"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/PuntoCurvaAnalitica"
+         },
+         "title": "Response Curva Analitica Api Validacion Curva Analitica Get"
         }
        }
       }
@@ -1098,6 +1189,11 @@
       "type": "array",
       "title": "Configuracion"
      },
+     "snr_umbral_db": {
+      "type": "number",
+      "title": "Snr Umbral Db",
+      "description": "γth (dB) para la BER objetivo del experimento"
+     },
      "precalculos": {
       "items": {
        "$ref": "#/components/schemas/Precalculo"
@@ -1116,6 +1212,7 @@
      "usa_modo_polvo",
      "realizaciones_defecto",
      "configuracion",
+     "snr_umbral_db",
      "precalculos"
     ],
     "title": "ExperimentoInfo"
@@ -1896,6 +1993,25 @@
      "segundos"
     ],
     "title": "Precalculo"
+   },
+   "PuntoCurvaAnalitica": {
+    "properties": {
+     "snr_db": {
+      "type": "number",
+      "title": "Snr Db"
+     },
+     "ber": {
+      "type": "number",
+      "title": "Ber"
+     }
+    },
+    "type": "object",
+    "required": [
+     "snr_db",
+     "ber"
+    ],
+    "title": "PuntoCurvaAnalitica",
+    "description": "Un punto de la curva continua BER = Q(√SNR) del detector OOK."
    },
    "RespuestaCurva": {
     "properties": {

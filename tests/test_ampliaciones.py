@@ -148,6 +148,15 @@ def test_diferencias_con_region(e0):
     assert data.diferencias_con_region(data.config_preset("E5")) == []
     campos = {d["campo"] for d in data.diferencias_con_region(e0)}
     assert campos == {"fov_deg", "dust_model"}
+    # Comparado con el mapa E5 en modo fijo, E0 (polvo fijo) solo difiere en el FOV
+    assert {d["campo"] for d in data.diferencias_con_region(e0, "fixed")} == {"fov_deg"}
+
+
+def test_region_no_admite_modo_beta():
+    cfg = data.config_preset("E5")
+    cfg.environment.dust.model = "beta"
+    with pytest.raises(ValueError, match="Beta"):
+        data.plan_region(cfg)
 
 
 def test_avisos_con_campo_categoria_y_comportamiento(e0):

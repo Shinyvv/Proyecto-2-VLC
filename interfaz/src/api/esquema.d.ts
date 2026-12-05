@@ -134,7 +134,9 @@ export interface paths {
         put?: never;
         /**
          * Region Diferencias
-         * @description En qué difiere el escenario de E5 (además de β y d). Si coincide, su punto se marca en el mapa.
+         * @description En qué difiere el escenario del mapa E5 (además de β y d). Si coincide, su punto se marca en el mapa.
+         *
+         *     `modo_polvo` elige el mapa con el que se compara (por defecto, lognormal, como en el informe).
          */
         post: operations["region_diferencias_api_region_diferencias_post"];
         delete?: never;
@@ -203,6 +205,26 @@ export interface paths {
         };
         /** Validacion */
         get: operations["validacion_api_validacion_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/validacion/curva-analitica": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Curva Analitica
+         * @description BER = Q(√SNR) continua entre dos SNR (dB), para dibujarla junto a los puntos Monte Carlo.
+         */
+        get: operations["curva_analitica_api_validacion_curva_analitica_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -448,6 +470,11 @@ export interface components {
             realizaciones_defecto: number;
             /** Configuracion */
             configuracion: string[];
+            /**
+             * Snr Umbral Db
+             * @description γth (dB) para la BER objetivo del experimento
+             */
+            snr_umbral_db: number;
             /** Precalculos */
             precalculos: components["schemas"]["Precalculo"][];
         };
@@ -708,6 +735,16 @@ export interface components {
             filas: number;
             /** Segundos */
             segundos: number;
+        };
+        /**
+         * PuntoCurvaAnalitica
+         * @description Un punto de la curva continua BER = Q(√SNR) del detector OOK.
+         */
+        PuntoCurvaAnalitica: {
+            /** Snr Db */
+            snr_db: number;
+            /** Ber */
+            ber: number;
         };
         /** RespuestaCurva */
         RespuestaCurva: {
@@ -1070,7 +1107,9 @@ export interface operations {
     };
     region_diferencias_api_region_diferencias_post: {
         parameters: {
-            query?: never;
+            query?: {
+                modo_polvo?: ("fijo" | "lognormal") | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -1205,6 +1244,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ResultadoTabla"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    curva_analitica_api_validacion_curva_analitica_get: {
+        parameters: {
+            query: {
+                snr_db_min: number;
+                snr_db_max: number;
+                puntos?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PuntoCurvaAnalitica"][];
                 };
             };
             /** @description Validation Error */

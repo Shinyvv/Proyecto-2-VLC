@@ -240,6 +240,7 @@ class ExperimentoInfo(BaseModel):
     usa_modo_polvo: bool
     realizaciones_defecto: int
     configuracion: list[str]
+    snr_umbral_db: float = Field(description="γth (dB) para la BER objetivo del experimento")
     precalculos: list[Precalculo]
 
 
@@ -250,6 +251,13 @@ class ResultadoTabla(BaseModel):
     semilla: int
     segundos: float | None
     archivo_csv: str | None = Field(None, description="Ruta para descargar el CSV con nombres originales")
+
+
+class PuntoCurvaAnalitica(BaseModel):
+    """Un punto de la curva continua BER = Q(√SNR) del detector OOK."""
+
+    snr_db: float
+    ber: float
 
 
 class TrabajoCreado(BaseModel):

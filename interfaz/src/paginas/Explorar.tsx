@@ -5,15 +5,14 @@
  */
 
 import { OctagonX } from 'lucide-react'
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense } from 'react'
 
 import { TextoAviso } from '@/componentes/estado/TextoAviso'
 import { Alert, AlertDescription, AlertTitle } from '@/componentes/ui/alert'
 import { Button } from '@/componentes/ui/button'
 import { Skeleton } from '@/componentes/ui/skeleton'
-import { useExplorar } from '@/explorar/almacen'
 import { BarraExplorar } from '@/explorar/BarraExplorar'
-import { useParametrosEscenario } from '@/explorar/consultas'
+import { ESCENARIO_INICIAL, useParametrosExplorar } from '@/explorar/cargaEscenario'
 import { PanelControles } from '@/explorar/controles/PanelControles'
 import { useDatos } from '@/explorar/datos'
 import { ProveedorDatos } from '@/explorar/ProveedorDatos'
@@ -21,8 +20,6 @@ import { PanelResultados } from '@/explorar/PanelResultados'
 import { cn } from '@/lib/utils'
 
 const Escena3D = lazy(() => import('@/explorar/escena/Escena3D'))
-
-const ESCENARIO_INICIAL = 'E0'
 
 function Lienzo() {
   const { invalido, errores, punto, dibujados } = useDatos()
@@ -64,22 +61,16 @@ function Lienzo() {
 }
 
 export default function Explorar() {
-  const parametros = useExplorar((s) => s.parametros)
-  const cargarEscenario = useExplorar((s) => s.cargarEscenario)
-  const inicial = useParametrosEscenario(ESCENARIO_INICIAL, parametros === null)
-
-  useEffect(() => {
-    if (parametros === null && inicial.data) cargarEscenario(inicial.data)
-  }, [parametros, inicial.data, cargarEscenario])
+  const { parametros, error, reintentar } = useParametrosExplorar()
 
   if (!parametros) {
-    return inicial.error ? (
+    return error ? (
       <div className="mx-auto max-w-lg p-6">
         <Alert variant="destructive">
           <AlertTitle>No se pudo cargar el escenario {ESCENARIO_INICIAL}</AlertTitle>
           <AlertDescription className="flex flex-col items-start gap-2 text-xs">
-            {inicial.error.message}
-            <Button variant="outline" size="sm" onClick={() => void inicial.refetch()}>
+            {error.message}
+            <Button variant="outline" size="sm" onClick={reintentar}>
               Reintentar
             </Button>
           </AlertDescription>

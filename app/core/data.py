@@ -433,11 +433,18 @@ DUST_LABELS = {"fixed": "fijo", "lognormal": "lognormal", "beta": "Beta"}
 CAMPOS_REGION = ["fov_deg", "dust_model", "sigma_ln", "p_b", "t_a_c", "p_t_w", "i_bg_ma"]
 
 
-def diferencias_con_region(cfg: SimConfig) -> list[dict]:
-    """Parámetros (además de β y d, que son los ejes) en que el escenario difiere de E5."""
+def diferencias_con_region(cfg: SimConfig, modo_polvo: str | None = None) -> list[dict]:
+    """Parámetros (además de β y d, que son los ejes) en que el escenario difiere de E5.
+
+    `modo_polvo` ('lognormal' o 'fixed') compara con el mapa E5 calculado en ese modo; por defecto,
+    con el modo del preset (lognormal).
+    """
     from app.core.params import params_from_config
 
-    ref = params_from_config(config_preset("E5"))
+    ref_cfg = config_preset("E5")
+    if modo_polvo is not None:
+        ref_cfg.environment.dust.model = modo_polvo
+    ref = params_from_config(ref_cfg)
     act = params_from_config(cfg)
     difs = []
     for campo in CAMPOS_REGION:
@@ -582,7 +589,13 @@ def plan_validacion(n_bits: int, semilla: int = 42) -> list[CasoPlan]:
 
 
 def plan_region(cfg: SimConfig, realizaciones: int = 200) -> list[CasoPlan]:
-    """Mapa β × d (malla de E5) para el escenario del usuario, conservando el resto de parámetros."""
+    """Mapa β × d (malla de E5) para el escenario del usuario, conservando el resto de parámetros.
+
+    El modo Beta no admite este mapa: su β medio lo fija β_máx, no β, así que el eje β no cambiaría nada.
+    """
+    if cfg.environment.dust.model == "beta":
+        raise ValueError("El mapa β × d no admite el modo de polvo Beta: su β medio lo fija β_máx, no β. "
+                         "Usa lognormal o fijo.")
     return [CasoPlan("mi_escenario", with_sweep(cfg, SWEEPS["E5"].sweep, realizaciones))]
 
 

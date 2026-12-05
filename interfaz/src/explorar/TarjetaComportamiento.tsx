@@ -7,10 +7,11 @@ import * as formato from '@/lib/formato'
 
 export type Comportamiento = 'polvo_fijo' | 'bloqueo' | 'fov'
 
+/** Datos del punto actual; en los experimentos (sin punto único) se omiten y el texto es general. */
 interface Datos {
-  p_b: number
-  i_bg_efectiva_ma: number | null
-  fov_grados: number
+  p_b?: number
+  i_bg_efectiva_ma?: number | null
+  fov_grados?: number
 }
 
 const TEXTOS: Record<Comportamiento, (d: Datos) => { titulo: string; lineas: string; porque: string }> = {
@@ -21,7 +22,7 @@ const TEXTOS: Record<Comportamiento, (d: Datos) => { titulo: string; lineas: str
   }),
   bloqueo: (d) => ({
     titulo: 'Con bloqueo, la BER no informa',
-    lineas: `Vale 0.5 · p_b = ${formato.numero(0.5 * d.p_b, 3)} por construcción: mientras está bloqueado, la BER es 0.5. Para el bloqueo, mira el outage.`,
+    lineas: `Vale 0.5 · p_b${d.p_b === undefined ? '' : ` = ${formato.numero(0.5 * d.p_b, 3)}`} por construcción: mientras está bloqueado, la BER es 0.5. Para el bloqueo, mira el outage.`,
     porque: 'Un obstáculo corta la línea de vista en una fracción p_b de las realizaciones. En ellas no llega potencia y el detector acierta la mitad de los bits al azar. La BER promedio queda dominada por esa mitad y apenas depende del resto del enlace.',
   }),
   fov: (d) => ({
@@ -35,7 +36,7 @@ const TEXTOS: Record<Comportamiento, (d: Datos) => { titulo: string; lineas: str
  * Explicación de un comportamiento no intuitivo, justo debajo del dato afectado.
  * Un único componente para los tres casos (criterio de aceptación).
  */
-export function TarjetaComportamiento({ tipo, datos }: { tipo: Comportamiento; datos: Datos }) {
+export function TarjetaComportamiento({ tipo, datos = {} }: { tipo: Comportamiento; datos?: Datos }) {
   const [abierta, setAbierta] = useState(false)
   const { titulo, lineas, porque } = TEXTOS[tipo](datos)
   return (

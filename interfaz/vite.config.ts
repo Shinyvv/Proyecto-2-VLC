@@ -17,8 +17,10 @@ export default defineConfig({
   },
   build: {
     // Uso local y con carga diferida: la escena 3D (three, R3F, drei) va en su propio fragmento de
-    // unos 960 kB y solo se pide al entrar en Explorar. El aviso por defecto (500 kB) no aporta aquí.
-    chunkSizeWarningLimit: 1100,
+    // unos 960 kB y solo se pide al entrar en Explorar; Plotly parcial (mapas de calor, contornos,
+    // superficie y dispersión 3D, P17) ocupa unos 1.7 MB y solo se pide al entrar en Región operativa.
+    // El aviso por defecto (500 kB) no aporta aquí.
+    chunkSizeWarningLimit: 1800,
   },
   test: {
     include: ['src/**/*.test.ts'],

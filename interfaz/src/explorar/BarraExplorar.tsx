@@ -3,38 +3,32 @@
  * vista de cámara, capas de la escena, Comparar A/B e indicador principal del enlace (P6).
  */
 
-import { useQueryClient } from '@tanstack/react-query'
 import { Layers, Pin, PinOff, Redo2, RotateCcw, Undo2 } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { useStore } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 
 import { useEscenarios } from '@/api/consultas'
 import { ESTADOS } from '@/componentes/estado/estados'
-import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter,
-  AlertDialogHeader, AlertDialogTitle,
-} from '@/componentes/ui/alert-dialog'
 import { Badge } from '@/componentes/ui/badge'
 import { Button } from '@/componentes/ui/button'
 import {
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuLabel, DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/componentes/ui/dropdown-menu'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/componentes/ui/select'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/componentes/ui/select'
 import { Separator } from '@/componentes/ui/separator'
 import { ToggleGroup, ToggleGroupItem } from '@/componentes/ui/toggle-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/componentes/ui/tooltip'
+import { NOMBRE_CORTO } from '@/experimentos/catalogo'
 import * as formato from '@/lib/formato'
 import { cn } from '@/lib/utils'
 
 import { CAPAS, deshacer, rehacer, useExplorar, type Camara } from './almacen'
-import { opcionesEscenario } from './consultas'
+import { useCargaEscenario } from './cargaEscenario'
 import { useDatos } from './datos'
+import { DialogoCargaEscenario } from './DialogoCargaEscenario'
 import { cambios } from './parametros'
-
-/** Nombres cortos de los escenarios de partida (P14). */
-const NOMBRES: Record<string, string> = { E0: 'Referencia', E6: 'Combinado' }
 
 const VISTAS: { valor: Camara; texto: string; aria: string }[] = [
   { valor: 'perspectiva', texto: '3D', aria: 'Vista en perspectiva' },
@@ -54,49 +48,44 @@ function ConAyuda({ texto, children }: { texto: string; children: ReactNode }) {
 // --- Escenario y cambios ------------------------------------------------------------------------
 
 function SelectorEscenario() {
-  const clienteQ = useQueryClient()
   const escenarios = useEscenarios()
-  const [parametros, referencia, cargarEscenario] = useExplorar(
-    useShallow((s) => [s.parametros, s.referencia, s.cargarEscenario] as const),
-  )
-  // El texto del diálogo se congela al abrirlo: así no cambia durante la animación de cierre
-  const [confirmacion, setConfirmacion] = useState<{ clave: string; desde: string; n: number } | null>(null)
-  const [abierto, setAbierto] = useState(false)
-  const [cargando, setCargando] = useState(false)
+  const parametros = useExplorar((s) => s.parametros)
+  const carga = useCargaEscenario()
+  const { modificado } = carga
 
   const partida = escenarios.data?.filter((e) => e.es_escenario_partida) ?? []
-  const modificado = parametros && referencia ? cambios(referencia, parametros) : []
-
-  const cargar = async (clave: string) => {
-    setCargando(true)
-    try {
-      cargarEscenario(await clienteQ.fetchQuery(opcionesEscenario(clave)))
-    } finally {
-      setCargando(false)
-    }
-  }
+  // Un escenario abierto desde un experimento (P14) se lista aparte para que el selector lo muestre
+  const otro = escenarios.data?.find((e) => !e.es_escenario_partida && e.clave === parametros?.escenario)
 
   const elegir = (clave: string) => {
-    if (clave === parametros?.escenario) return
-    if (modificado.length > 0 && parametros) {
-      setConfirmacion({ clave, desde: parametros.escenario, n: modificado.length })
-      setAbierto(true)
-    } else void cargar(clave)
+    if (clave !== parametros?.escenario) carga.pedir(clave)
   }
 
   return (
     <div className="flex items-center gap-2">
-      <Select value={parametros?.escenario} onValueChange={elegir} disabled={cargando || partida.length === 0}>
-        <SelectTrigger size="sm" className="w-[168px]" aria-label="Escenario de partida">
+      <Select value={parametros?.escenario} onValueChange={elegir} disabled={carga.cargando || partida.length === 0}>
+        <SelectTrigger size="sm" className="w-[188px]" aria-label="Escenario de partida">
           <SelectValue placeholder="Escenario" />
         </SelectTrigger>
         <SelectContent>
-          {partida.map((e) => (
-            <SelectItem key={e.clave} value={e.clave}>
-              <span className="cifra text-muted-foreground">{e.clave}</span>
-              {NOMBRES[e.clave] ?? e.descripcion}
-            </SelectItem>
-          ))}
+          <SelectGroup>
+            <SelectLabel>Escenarios de partida</SelectLabel>
+            {partida.map((e) => (
+              <SelectItem key={e.clave} value={e.clave}>
+                <span className="cifra text-muted-foreground">{e.clave}</span>
+                {NOMBRE_CORTO[e.clave] ?? e.descripcion}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+          {otro && (
+            <SelectGroup>
+              <SelectLabel>Abierto desde un experimento</SelectLabel>
+              <SelectItem value={otro.clave}>
+                <span className="cifra text-muted-foreground">{otro.clave}</span>
+                {NOMBRE_CORTO[otro.clave] ?? otro.descripcion}
+              </SelectItem>
+            </SelectGroup>
+          )}
         </SelectContent>
       </Select>
 
@@ -118,23 +107,7 @@ function SelectorEscenario() {
         </Tooltip>
       )}
 
-      <AlertDialog open={abierto} onOpenChange={setAbierto}>
-        {confirmacion && (
-          <AlertDialogContent size="sm">
-            <AlertDialogHeader>
-              <AlertDialogTitle>¿Cargar {confirmacion.clave}?</AlertDialogTitle>
-              <AlertDialogDescription>
-                Hay {confirmacion.n === 1 ? '1 cambio' : `${confirmacion.n} cambios`} respecto de {confirmacion.desde}.
-                Al cargar otro escenario se pierden, junto con el historial de deshacer.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancelar</AlertDialogCancel>
-              <AlertDialogAction onClick={() => void cargar(confirmacion.clave)}>Cargar {confirmacion.clave}</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        )}
-      </AlertDialog>
+      <DialogoCargaEscenario {...carga.dialogo} />
     </div>
   )
 }

@@ -31,7 +31,7 @@ from servidor.escenario import (
 from servidor.modelos import (
     Aviso, Diferencia, DistanciaSegura, DistribucionSnr, EscenarioInfo, EstadoDeTrabajo, EstadoEnlace,
     ExperimentoInfo, FilaResultado, Geometria, ModoBarrido, Nave, ParametrosEscenario, Perdidas,
-    Precalculo, RespuestaCurva, RespuestaDiferencias, RespuestaPunto, RespuestaValidacion, ResultadoTabla,
+    Precalculo, PuntoCurvaAnalitica, RespuestaCurva, RespuestaDiferencias, RespuestaPunto, RespuestaValidacion, ResultadoTabla,
     Ruido, Salud, SolicitudTrabajo, TrabajoCreado,
 )
 from servidor.planes import SolicitudInvalida
@@ -268,11 +268,14 @@ def curva(p: ParametrosEscenario, formato: str = Query("json", pattern="^(json|c
 
 
 @app.post("/api/region/diferencias", response_model=RespuestaDiferencias)
-def region_diferencias(p: ParametrosEscenario) -> RespuestaDiferencias:
-    """En qué difiere el escenario de E5 (además de β y d). Si coincide, su punto se marca en el mapa."""
+def region_diferencias(p: ParametrosEscenario, modo_polvo: ModoBarrido | None = None) -> RespuestaDiferencias:
+    """En qué difiere el escenario del mapa E5 (además de β y d). Si coincide, su punto se marca en el mapa.
+
+    `modo_polvo` elige el mapa con el que se compara (por defecto, lognormal, como en el informe).
+    """
     cfg = _config_valida(p)
     difs = []
-    for d in data.diferencias_con_region(cfg):
+    for d in data.diferencias_con_region(cfg, MODELOS_POLVO[modo_polvo] if modo_polvo else None):
         valor, ref = d["valor"], d["referencia"]
         if d["campo"] == "dust_model":
             valor, ref = MODELOS_POLVO_INVERSO[valor], MODELOS_POLVO_INVERSO[ref]
@@ -298,9 +301,11 @@ def experimentos() -> list[ExperimentoInfo]:
                           bits=i.get("bits"), realizaciones=i["realizaciones"], semilla=i["semilla"],
                           filas=i["filas"], segundos=i["segundos"])
                for a, i in archivos.items() if i["clave"] == clave]
+        cfg = data.config_preset(e.preset)
         out.append(ExperimentoInfo(clave=clave, titulo=e.titulo, factor=e.factor, frase=e.frase, preset=e.preset,
                                    usa_modo_polvo=e.usa_modo_polvo, realizaciones_defecto=e.realizaciones_defecto,
-                                   configuracion=data.resumen_configuracion(data.config_preset(e.preset)),
+                                   configuracion=data.resumen_configuracion(cfg),
+                                   snr_umbral_db=data.snr_threshold_db(cfg.experiment.ber_target),
                                    precalculos=pre))
     return out
 
@@ -313,6 +318,16 @@ def experimento(clave: str, modo_polvo: ModoBarrido | None = None) -> ResultadoT
 @app.get("/api/validacion", response_model=ResultadoTabla)
 def validacion(bits: int = 1_000_000) -> ResultadoTabla:
     return _precalculo(f"mc_{bits}.csv")
+
+
+@app.get("/api/validacion/curva-analitica", response_model=list[PuntoCurvaAnalitica])
+def curva_analitica(snr_db_min: float = Query(..., ge=-20, le=60), snr_db_max: float = Query(..., ge=-20, le=60),
+                    puntos: int = Query(200, ge=2, le=1000)) -> list[PuntoCurvaAnalitica]:
+    """BER = Q(√SNR) continua entre dos SNR (dB), para dibujarla junto a los puntos Monte Carlo."""
+    if snr_db_max <= snr_db_min:
+        raise HTTPException(422, "snr_db_max debe ser mayor que snr_db_min")
+    df = data.analytic_curve(snr_db_min, snr_db_max, n=puntos)
+    return [PuntoCurvaAnalitica(snr_db=float(r.snr_db), ber=float(r.ber)) for r in df.itertuples()]
 
 
 @app.get("/api/resultados/{nombre}")

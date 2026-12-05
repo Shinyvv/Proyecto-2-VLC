@@ -44,13 +44,15 @@ interface MarcoProps {
   /** Descarga del CSV con los datos del gráfico; si falta, no hay botón. */
   alDescargarCsv?: () => Promise<void> | void
   nombrePng: string
+  /** PNG propio (Plotly lo genera él mismo, también la superficie WebGL); por defecto, html-to-image. */
+  alDescargarPng?: () => Promise<void>
   acciones?: ReactNode
   className?: string
   children: ReactNode
 }
 
 /** Título a la izquierda y botones CSV y PNG a la derecha. */
-export function MarcoGrafico({ titulo, alDescargarCsv, nombrePng, acciones, className, children }: MarcoProps) {
+export function MarcoGrafico({ titulo, alDescargarCsv, nombrePng, alDescargarPng, acciones, className, children }: MarcoProps) {
   const nodo = useRef<HTMLDivElement>(null)
   const [ocupado, setOcupado] = useState(false)
   const [fallo, setFallo] = useState(false)
@@ -83,7 +85,7 @@ export function MarcoGrafico({ titulo, alDescargarCsv, nombrePng, acciones, clas
             texto="Descargar PNG"
             icono={<ImageDown />}
             deshabilitado={ocupado}
-            onClick={() => void ejecutar(() => descargarNodo(nodo, nombrePng))}
+            onClick={() => void ejecutar(alDescargarPng ?? (() => descargarNodo(nodo, nombrePng)))}
           />
         </div>
       </div>
