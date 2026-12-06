@@ -1,6 +1,7 @@
 /**
- * Cargar un escenario en Explorar, desde su barra o desde un experimento ("Abrir su configuración
- * en Explorar", P14). Si hay cambios sin guardar, pide confirmación (criterio de aceptación).
+ * Cargar un escenario en Explorar, desde su barra, desde un experimento ("Abrir su configuración
+ * en Explorar", P14) o desde una conclusión (comparación A/B sobre E0). Si hay cambios sin guardar,
+ * pide confirmación (criterio de aceptación).
  * El diálogo es DialogoCargaEscenario; su texto se congela al abrirlo para que no cambie durante
  * la animación de cierre.
  */
@@ -18,6 +19,13 @@ export const ESCENARIO_INICIAL = 'E0'
 interface Opciones {
   /** Cambios sobre el preset (por ejemplo, el modo de polvo elegido en el experimento). */
   ajuste?: Partial<Parametros>
+  /**
+   * Comparación A/B sobre el preset: B queda como estado actual y A fijado. La referencia sigue
+   * siendo el preset, así que "Modificado" lista lo que B cambia y "Restablecer" vuelve al preset.
+   */
+  comparacion?: { a: Partial<Parametros>; b: Partial<Parametros> }
+  /** Cómo se nombra lo que se carga en el diálogo de confirmación (por defecto, la clave). */
+  nombre?: string
   /** Se llama tras cargar (por ejemplo, para navegar a Explorar). */
   despues?: () => void
 }
@@ -30,8 +38,8 @@ export interface Confirmacion extends Opciones {
 
 export function useCargaEscenario() {
   const clienteQ = useQueryClient()
-  const [parametros, referencia, cargarEscenario] = useExplorar(
-    useShallow((s) => [s.parametros, s.referencia, s.cargarEscenario] as const),
+  const [parametros, referencia, cargarEscenario, cargarComparacion] = useExplorar(
+    useShallow((s) => [s.parametros, s.referencia, s.cargarEscenario, s.cargarComparacion] as const),
   )
   const [confirmacion, setConfirmacion] = useState<Confirmacion | null>(null)
   const [abierto, setAbierto] = useState(false)
@@ -40,12 +48,13 @@ export function useCargaEscenario() {
 
   const modificado = parametros && referencia ? cambios(referencia, parametros) : []
 
-  const cargar = async (clave: string, { ajuste, despues }: Opciones = {}) => {
+  const cargar = async (clave: string, { ajuste, comparacion, despues }: Opciones = {}) => {
     setCargando(true)
     setError(null)
     try {
-      const p = await clienteQ.fetchQuery(opcionesEscenario(clave))
-      cargarEscenario({ ...p, ...ajuste })
+      const p = { ...(await clienteQ.fetchQuery(opcionesEscenario(clave))), ...ajuste }
+      if (comparacion) cargarComparacion(p, { ...p, ...comparacion.a }, { ...p, ...comparacion.b })
+      else cargarEscenario(p)
       despues?.()
     } catch (causa) {
       setError(causa instanceof Error ? causa.message : `No se pudo cargar ${clave}.`)

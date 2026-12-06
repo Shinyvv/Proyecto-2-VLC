@@ -13,7 +13,8 @@ import { factores, rampaBer, series } from '@/tema/tokens'
 import { CASOS_E4, CASOS_E6 } from './catalogo'
 import { usePrecalculo, type Fila } from './resultados'
 
-const ALTO = 'h-14'
+/** Los gráficos llenan el contenedor; el alto lo fija MiniGrafico (por defecto, el del índice). */
+const ALTO = 'h-full'
 
 function Lineas({ filas, lineas, log = false }: { filas: Record<string, number | null>[]; lineas: { clave: string; color: string; discontinua?: boolean }[]; log?: boolean }) {
   return (
@@ -105,8 +106,12 @@ function contenido(clave: string, filas: Fila[]) {
   }
 }
 
-export function MiniGrafico({ clave, usaModoPolvo }: { clave: string; usaModoPolvo: boolean }) {
+export function MiniGrafico({ clave, usaModoPolvo, alto = 'h-14' }: { clave: string; usaModoPolvo: boolean; alto?: string }) {
   const pre = usePrecalculo(clave, usaModoPolvo ? 'lognormal' : null)
-  if (!pre.data) return <Skeleton className={`${ALTO} w-full rounded-sm`} />
-  return <div aria-hidden>{contenido(clave, pre.data.filas)}</div>
+  if (!pre.data) return <Skeleton className={`${alto} w-full rounded-sm`} />
+  return (
+    <div aria-hidden className={alto}>
+      {contenido(clave, pre.data.filas)}
+    </div>
+  )
 }

@@ -52,15 +52,19 @@ export function useParametrosEscenario(clave: string, activa = true) {
   return useQuery({ ...opcionesEscenario(clave), enabled: activa })
 }
 
-export function usePunto(p: Parametros | null, vistaPrevia: boolean) {
-  return useQuery({
+/** Punto de unos parámetros. También lo piden Conclusiones, que así dejan el resultado en caché. */
+export function opcionesPunto(p: Parametros | null, vistaPrevia = false) {
+  return queryOptions({
     queryKey: ['punto', p, vistaPrevia],
     queryFn: ({ signal }) =>
       datos(cliente.POST('/api/punto', { body: p!, params: { query: { vista_previa: vistaPrevia } }, signal })),
     enabled: p !== null,
-    placeholderData: keepPreviousData,
     retry: false,
   })
+}
+
+export function usePunto(p: Parametros | null, vistaPrevia: boolean) {
+  return useQuery({ ...opcionesPunto(p, vistaPrevia), placeholderData: keepPreviousData })
 }
 
 export function useValidacion(p: Parametros | null) {
@@ -84,13 +88,18 @@ export function useGeometriaApi(p: Parametros | null) {
   })
 }
 
-export function useCurva(p: Parametros | null, activa: boolean) {
+/** Curva frente a la distancia (no depende de la distancia de `p`). También la piden Conclusiones. */
+export function opcionesCurva(p: Parametros | null) {
   const fija = p && sinDistancia(p, DZ_M)
-  return useQuery({
+  return queryOptions({
     queryKey: ['curva', fija],
     queryFn: ({ signal }) => datos(cliente.POST('/api/curva', { body: fija!, signal })),
-    enabled: fija !== null && activa,
-    placeholderData: keepPreviousData,
+    enabled: fija !== null,
     retry: false,
   })
+}
+
+export function useCurva(p: Parametros | null, activa: boolean) {
+  const opciones = opcionesCurva(p)
+  return useQuery({ ...opciones, enabled: opciones.enabled && activa, placeholderData: keepPreviousData })
 }

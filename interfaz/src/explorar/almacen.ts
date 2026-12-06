@@ -43,6 +43,8 @@ export interface EstadoExplorar extends Historial {
   detalle: Detalle
 
   cargarEscenario: (p: Parametros) => void
+  /** Carga una comparación A/B: `b` es el estado actual, `a` queda fijado y `referencia` es el escenario. */
+  cargarComparacion: (referencia: Parametros, a: Parametros, b: Parametros) => void
   cambiar: (parcial: Partial<Parametros>) => void
   iniciarArrastre: () => void
   terminarArrastre: () => void
@@ -82,6 +84,11 @@ export const useExplorar = create<EstadoExplorar>()(
       cargarEscenario: (p) => {
         set({ parametros: p, referencia: p, comparacionA: null, betaExtendido: p.beta_por_m > 0.5 })
         useExplorar.temporal.getState().clear() // un escenario nuevo empieza sin historial
+      },
+
+      cargarComparacion: (referencia, a, b) => {
+        set({ parametros: b, referencia, comparacionA: a, betaExtendido: Math.max(a.beta_por_m, b.beta_por_m) > 0.5 })
+        useExplorar.temporal.getState().clear()
       },
 
       cambiar: (parcial) => {

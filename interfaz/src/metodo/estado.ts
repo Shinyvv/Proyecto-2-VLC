@@ -2,7 +2,7 @@
 
 import { create } from 'zustand'
 
-import { SEMILLA_PRECALCULO } from './validacion'
+import { BITS_PRECALCULO, SEMILLA_PRECALCULO } from './validacion'
 
 export type Pestana = 'validacion' | 'supuestos' | 'referencias'
 
@@ -15,7 +15,7 @@ interface EstadoMetodo {
 
 export const useMetodo = create<EstadoMetodo>()((set) => ({
   pestana: 'validacion',
-  bits: 1_000_000,
+  bits: BITS_PRECALCULO,
   semilla: SEMILLA_PRECALCULO,
   poner: (parcial) => set(parcial),
 }))

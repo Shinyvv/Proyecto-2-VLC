@@ -110,6 +110,21 @@ describe('almacén de Explorar: deshacer, rehacer y arrastres', () => {
     estado().alternarCapa('polvo')
     expect(pasados()).toBe(0)
   })
+
+  it('cargar una comparación A/B (Conclusiones): B actual, A fijado, el escenario de referencia y sin historial', () => {
+    estado().cambiar({ p_b: 0.3 })
+    const a = { ...E0, p_b: 0.2 }
+    const b = { ...E0, p_b: 0.2, p_t_w: 5 }
+    estado().cargarComparacion(E0, a, b)
+    expect(estado().parametros).toEqual(b)
+    expect(estado().comparacionA).toEqual(a)
+    expect(estado().referencia).toEqual(E0)
+    expect(pasados()).toBe(0)
+    // "Modificado" lista lo que B cambia respecto del escenario; "Restablecer" vuelve a él
+    expect(cambios(E0, estado().parametros!).map((c) => c.campo)).toEqual(['p_b', 'p_t_w'])
+    estado().restablecer()
+    expect(estado().parametros).toEqual(E0)
+  })
 })
 
 describe('Comparar A/B', () => {

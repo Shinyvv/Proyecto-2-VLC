@@ -9,6 +9,8 @@ import type { Fila } from '@/experimentos/resultados'
 
 export const MIN_ERRORES = 100
 export const SEMILLA_PRECALCULO = 42
+/** Bits del precálculo que abre Método (y la miniatura de Inicio). */
+export const BITS_PRECALCULO = 1_000_000
 
 export const OPCIONES_BITS = [
   { valor: 100_000, texto: '100 k' },
