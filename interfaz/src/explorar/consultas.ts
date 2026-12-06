@@ -67,25 +67,32 @@ export function usePunto(p: Parametros | null, vistaPrevia: boolean) {
   return useQuery({ ...opcionesPunto(p, vistaPrevia), placeholderData: keepPreviousData })
 }
 
-export function useValidacion(p: Parametros | null) {
-  return useQuery({
+export function opcionesValidacion(p: Parametros | null) {
+  return queryOptions({
     queryKey: ['validacion', p],
     queryFn: ({ signal }) => datos(cliente.POST('/api/validar', { body: p!, signal })),
     enabled: p !== null,
-    placeholderData: keepPreviousData,
+    retry: false,
+  })
+}
+
+export function useValidacion(p: Parametros | null) {
+  return useQuery({ ...opcionesValidacion(p), placeholderData: keepPreviousData })
+}
+
+/** Geometría de la API (no depende de la distancia de `p`). */
+export function opcionesGeometria(p: Parametros | null) {
+  const fija = p && sinDistancia(p, DZ_M)
+  return queryOptions({
+    queryKey: ['geometria', fija],
+    queryFn: ({ signal }) => datos(cliente.POST('/api/geometria', { body: fija!, signal })),
+    enabled: fija !== null,
     retry: false,
   })
 }
 
 export function useGeometriaApi(p: Parametros | null) {
-  const fija = p && sinDistancia(p, DZ_M)
-  return useQuery({
-    queryKey: ['geometria', fija],
-    queryFn: ({ signal }) => datos(cliente.POST('/api/geometria', { body: fija!, signal })),
-    enabled: fija !== null,
-    placeholderData: keepPreviousData,
-    retry: false,
-  })
+  return useQuery({ ...opcionesGeometria(p), placeholderData: keepPreviousData })
 }
 
 /** Curva frente a la distancia (no depende de la distancia de `p`). También la piden Conclusiones. */

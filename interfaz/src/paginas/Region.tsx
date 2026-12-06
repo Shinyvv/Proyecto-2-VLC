@@ -313,39 +313,41 @@ function ContenidoRegion({ parametros }: { parametros: Parametros }) {
         ocupado={ocupado}
       />
 
-      {m ? (
-        <Suspense fallback={<EsqueletoMapa vista={vista} />}>
-          <div className={cn('transition-opacity duration-150', ocupado && 'opacity-60')}>
-            <MapaRegion
-              malla={m}
-              vista={vista}
-              punto={punto}
-              alto={ALTO_MAPA}
-              nombreBase={nombreBase}
-              alDescargarCsv={resultado?.archivo_csv ? descargarCsv : undefined}
-              contenidoCelda={(celda) => (
-                <ContenidoCelda m={m} celda={celda} corresponde={corresponde} esBeta={esBeta} alLlevar={llevarAExplorar} />
-              )}
-            />
-          </div>
-        </Suspense>
-      ) : fuente === 'mi' ? (
-        <VacioMiEscenario
-          esBeta={esBeta}
-          extension={mallaE5 ? textoExtension(mallaE5) : null}
-          n={n}
-          estimacionS={estimacionS}
-          cambiado={hayMiEscenario(recalculados)}
-          enCurso={ocupado}
-          alCalcular={calcularMiEscenario}
-        />
-      ) : pre.error ? (
-        <p className="text-muted-foreground" role="alert" style={{ minHeight: ALTO_MARCO }}>
-          No se pudo cargar el mapa precalculado de E5: {pre.error.message}
-        </p>
-      ) : (
-        <EsqueletoMapa vista={vista} />
-      )}
+      <div data-presentacion="mapa">
+        {m ? (
+          <Suspense fallback={<EsqueletoMapa vista={vista} />}>
+            <div className={cn('transition-opacity duration-150', ocupado && 'opacity-60')}>
+              <MapaRegion
+                malla={m}
+                vista={vista}
+                punto={punto}
+                alto={ALTO_MAPA}
+                nombreBase={nombreBase}
+                alDescargarCsv={resultado?.archivo_csv ? descargarCsv : undefined}
+                contenidoCelda={(celda) => (
+                  <ContenidoCelda m={m} celda={celda} corresponde={corresponde} esBeta={esBeta} alLlevar={llevarAExplorar} />
+                )}
+              />
+            </div>
+          </Suspense>
+        ) : fuente === 'mi' ? (
+          <VacioMiEscenario
+            esBeta={esBeta}
+            extension={mallaE5 ? textoExtension(mallaE5) : null}
+            n={n}
+            estimacionS={estimacionS}
+            cambiado={hayMiEscenario(recalculados)}
+            enCurso={ocupado}
+            alCalcular={calcularMiEscenario}
+          />
+        ) : pre.error ? (
+          <p className="text-muted-foreground" role="alert" style={{ minHeight: ALTO_MARCO }}>
+            No se pudo cargar el mapa precalculado de E5: {pre.error.message}
+          </p>
+        ) : (
+          <EsqueletoMapa vista={vista} />
+        )}
+      </div>
 
       <BarraPunto parametros={parametros} />
 

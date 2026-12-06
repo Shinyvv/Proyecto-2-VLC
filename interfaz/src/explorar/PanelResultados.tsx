@@ -92,8 +92,9 @@ function PestanaEnlace() {
   return (
     <div className={cn('flex flex-col gap-3 p-3 transition-opacity duration-150', actualizando && 'opacity-70')}>
       {errorPunto && <ErrorCalculo error={errorPunto} />}
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-2" data-presentacion="kpis">
         <TarjetaKpi
+          marca="kpi-outage"
           etiqueta="Outage"
           valor={formato.outage(m.outage)}
           detalle={`IC ${formato.intervalo(m.outage_ic_inf, m.outage_ic_sup)}`}
@@ -103,6 +104,7 @@ function PestanaEnlace() {
           diferencia={conA ? diferencia(a.outage, m.outage, 'menor_es_mejor', { tolerancia: 5e-4 }) : null}
         />
         <TarjetaKpi
+          marca="kpi-ber"
           etiqueta="BER media"
           valor={formato.ber(m.ber_media)}
           detalle={`obj. ≤ 10${formato.superindice(-3)}`}

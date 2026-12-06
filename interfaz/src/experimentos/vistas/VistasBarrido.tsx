@@ -201,7 +201,7 @@ export function VistaWifi(p: PropsVista) {
   ]
   return (
     <div className="flex flex-col gap-3">
-      <Alert className="border-borde-fuerte py-2">
+      <Alert className="border-borde-fuerte py-2" data-presentacion="aviso-limitaciones">
         <Info aria-hidden />
         <AlertTitle className="text-xs">Comparación parcial: favorece a Wi-Fi</AlertTitle>
         <AlertDescription className="text-xs leading-4">
@@ -210,16 +210,18 @@ export function VistaWifi(p: PropsVista) {
           polvo no afecta a 5 GHz. La ventaja principal de VLC en planta, su inmunidad a la interferencia, no aparece aquí.
         </AlertDescription>
       </Alert>
-      <PanelesMetricas
-        series={lista}
-        eje={EJE_DISTANCIA}
-        metricas={['ber', 'outage', 'snr']}
-        umbralSnrDb={p.umbralSnrDb}
-        alDescargarCsv={p.alDescargarCsv}
-        nombreBase="wifi"
-        alto="h-[214px]"
-        rotuloUmbralSnr={`γth de VLC ${formato.numero(p.umbralSnrDb, 2)} dB`}
-      />
+      <div data-presentacion="graficos-wifi">
+        <PanelesMetricas
+          series={lista}
+          eje={EJE_DISTANCIA}
+          metricas={['ber', 'outage', 'snr']}
+          umbralSnrDb={p.umbralSnrDb}
+          alDescargarCsv={p.alDescargarCsv}
+          nombreBase="wifi"
+          alto="h-[214px]"
+          rotuloUmbralSnr={`γth de VLC ${formato.numero(p.umbralSnrDb, 2)} dB`}
+        />
+      </div>
     </div>
   )
 }

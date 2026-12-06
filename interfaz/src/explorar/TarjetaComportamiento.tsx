@@ -40,7 +40,7 @@ export function TarjetaComportamiento({ tipo, datos = {} }: { tipo: Comportamien
   const [abierta, setAbierta] = useState(false)
   const { titulo, lineas, porque } = TEXTOS[tipo](datos)
   return (
-    <Alert className="col-span-2 border-borde-fuerte">
+    <Alert className="col-span-2 border-borde-fuerte" data-presentacion={`comportamiento-${tipo}`}>
       <Lightbulb aria-hidden />
       <AlertTitle>{titulo}</AlertTitle>
       <AlertDescription className="text-xs leading-4">

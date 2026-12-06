@@ -157,9 +157,9 @@ function TarjetaVeredicto({ v }: { v: Veredicto }) {
   const Icono = v.correcto ? CircleCheck : TriangleAlert
   const fuera = v.total - v.dentro
   return (
-    <Card className="gap-2 py-4">
+    <Card className="gap-2 py-4" data-presentacion="veredicto">
       <CardContent className="flex flex-col gap-2 px-4">
-        <p className={cn('flex items-center gap-2 text-lg leading-6 font-semibold', v.correcto ? 'text-cumple' : 'text-atencion')}>
+        <p className={cn('veredicto-titulo flex items-center gap-2 text-lg leading-6 font-semibold', v.correcto ? 'text-cumple' : 'text-atencion')}>
           <Icono className="size-5 shrink-0" aria-hidden />
           <span>
             {v.dentro} de {v.total} puntos dentro del IC 95 %

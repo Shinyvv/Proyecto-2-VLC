@@ -3,7 +3,7 @@
  * el resto del nombre va en español.
  */
 
-import { QueryClient, useQuery } from '@tanstack/react-query'
+import { QueryClient, queryOptions, useQuery } from '@tanstack/react-query'
 
 import { cliente, datos, ErrorApi } from './cliente'
 
@@ -35,16 +35,24 @@ export function useSalud() {
   })
 }
 
-export function useEscenarios() {
-  return useQuery({
+export function opcionesEscenarios() {
+  return queryOptions({
     queryKey: claves.escenarios,
     queryFn: ({ signal }) => datos(cliente.GET('/api/escenarios', { signal })),
   })
 }
 
-export function useExperimentos() {
-  return useQuery({
+export function useEscenarios() {
+  return useQuery(opcionesEscenarios())
+}
+
+export function opcionesExperimentos() {
+  return queryOptions({
     queryKey: claves.experimentos,
     queryFn: ({ signal }) => datos(cliente.GET('/api/experimentos', { signal })),
   })
+}
+
+export function useExperimentos() {
+  return useQuery(opcionesExperimentos())
 }

@@ -42,7 +42,7 @@ export function BarraPunto({ parametros }: { parametros: Parametros }) {
   const { icono: Icono, texto_color } = ESTADOS[dentro ? 'cumple' : 'no_cumple']
 
   return (
-    <div className="flex items-center gap-5 rounded-lg border border-border bg-card px-4 py-2" aria-live="polite">
+    <div className="flex items-center gap-5 rounded-lg border border-border bg-card px-4 py-2" aria-live="polite" data-presentacion="tu-punto">
       <p className="etiqueta-bloque shrink-0">Tu punto</p>
       <div className="flex min-w-0 flex-col gap-0.5">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5">

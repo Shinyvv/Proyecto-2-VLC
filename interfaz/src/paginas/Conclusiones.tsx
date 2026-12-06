@@ -53,7 +53,7 @@ export default function Conclusiones() {
 
       <ul className="flex flex-col gap-1.5">
         {RECOMENDACIONES.map((r) => (
-          <li key={r.numero}>
+          <li key={r.numero} data-presentacion={`conclusion-${r.numero}`}>
             <TarjetaConclusion r={r} base={base.data} alVerEnExplorar={verEnExplorar} cargandoExplorar={carga.cargando} />
           </li>
         ))}

@@ -4,7 +4,7 @@
  * configuración se ven sin recalcular; al recargar la página se vuelve al precalculado.
  */
 
-import { useQuery } from '@tanstack/react-query'
+import { queryOptions, useQuery } from '@tanstack/react-query'
 import { create } from 'zustand'
 
 import { cliente, datos, type Esquemas } from '@/api/cliente'
@@ -43,8 +43,9 @@ export function claveResultado(...partes: (string | number | null | undefined)[]
   return partes.map((p) => (p === null || p === undefined ? '-' : String(p))).join('|')
 }
 
-export function usePrecalculo(clave: string, modo: ModoBarrido | null, activa = true) {
-  return useQuery({
+/** Resultado precalculado de un experimento; también lo pide la precarga del recorrido guiado. */
+export function opcionesPrecalculo(clave: string, modo: ModoBarrido | null) {
+  return queryOptions({
     queryKey: ['precalculo', clave, modo],
     queryFn: ({ signal }) =>
       datos(
@@ -53,19 +54,26 @@ export function usePrecalculo(clave: string, modo: ModoBarrido | null, activa = 
           signal,
         }),
       ),
-    enabled: activa,
   })
 }
 
-export function useValidacionMc(bits: number) {
-  return useQuery({
+export function usePrecalculo(clave: string, modo: ModoBarrido | null, activa = true) {
+  return useQuery({ ...opcionesPrecalculo(clave, modo), enabled: activa })
+}
+
+export function opcionesValidacionMc(bits: number) {
+  return queryOptions({
     queryKey: ['validacion-mc', bits],
     queryFn: ({ signal }) => datos(cliente.GET('/api/validacion', { params: { query: { bits } }, signal })),
   })
 }
 
-export function useCurvaAnalitica(minimo: number | null, maximo: number | null) {
-  return useQuery({
+export function useValidacionMc(bits: number) {
+  return useQuery(opcionesValidacionMc(bits))
+}
+
+export function opcionesCurvaAnalitica(minimo: number | null, maximo: number | null) {
+  return queryOptions({
     queryKey: ['curva-analitica', minimo, maximo],
     queryFn: ({ signal }) =>
       datos(
@@ -76,6 +84,10 @@ export function useCurvaAnalitica(minimo: number | null, maximo: number | null) 
       ),
     enabled: minimo !== null && maximo !== null && maximo > minimo,
   })
+}
+
+export function useCurvaAnalitica(minimo: number | null, maximo: number | null) {
+  return useQuery(opcionesCurvaAnalitica(minimo, maximo))
 }
 
 export interface ResultadoElegido {

@@ -1,11 +1,12 @@
 import { Lightbulb, Presentation } from 'lucide-react'
-import { Link, useMatch } from 'react-router'
+import { Link, useLocation, useMatch } from 'react-router'
 
 import { Button } from '@/componentes/ui/button'
 import {
   NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList,
 } from '@/componentes/ui/navigation-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/componentes/ui/tooltip'
+import { usePresentacion } from '@/presentacion/estado'
 
 import { NOMBRE_APLICACION, SECCIONES, type Seccion } from './secciones'
 
@@ -28,6 +29,8 @@ function EnlaceSeccion({ seccion }: { seccion: Seccion }) {
 
 /** Barra superior común (alto 44 px): nombre, secciones y "Presentar". */
 export function Navegacion() {
+  const location = useLocation()
+  const presentando = usePresentacion((s) => s.fase !== 'inactivo')
   return (
     <header className="flex h-11 shrink-0 items-center gap-6 border-b px-4">
       <Link to="/" className="flex items-center gap-2 text-sm font-semibold whitespace-nowrap">
@@ -45,15 +48,12 @@ export function Navegacion() {
 
       <Tooltip>
         <TooltipTrigger asChild>
-          {/* El span recibe el foco y el puntero: un botón deshabilitado no muestra tooltip */}
-          <span tabIndex={0} className="ml-auto rounded-lg">
-            <Button size="sm" disabled>
-              <Presentation aria-hidden />
-              Presentar
-            </Button>
-          </span>
+          <Button size="sm" className="ml-auto" onClick={() => void import('@/presentacion/almacen').then((m) => m.empezar(location.pathname + location.search))} disabled={presentando}>
+            <Presentation aria-hidden />
+            Presentar
+          </Button>
         </TooltipTrigger>
-        <TooltipContent>El recorrido guiado se activa en la fase 7.</TooltipContent>
+        <TooltipContent>Recorrido guiado en 7 pasos: flechas para avanzar, Esc para salir.</TooltipContent>
       </Tooltip>
     </header>
   )

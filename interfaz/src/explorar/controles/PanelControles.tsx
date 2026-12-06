@@ -204,7 +204,7 @@ export function PanelControles() {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="hardware">
+          <AccordionItem value="hardware" data-oculto-en-presentacion>
             <AccordionTrigger className="py-2.5">Hardware</AccordionTrigger>
             <AccordionContent className="flex flex-col gap-3 pb-3">
               <ControlDeslizante
@@ -241,7 +241,7 @@ export function PanelControles() {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="simulacion" className="border-b-0">
+          <AccordionItem value="simulacion" className="border-b-0" data-oculto-en-presentacion>
             <AccordionTrigger className="py-2.5">Simulación</AccordionTrigger>
             <AccordionContent className="flex flex-col gap-3 pb-3">
               <div className="flex flex-col gap-1.5">

@@ -45,7 +45,7 @@ function Panel({ m, series, eje, umbralSnrDb, titulo, alDescargarCsv, nombreBase
   const dominio = eje.dominio ?? [Math.min(...xs), Math.max(...xs)]
 
   return (
-    <div className="flex min-w-0 flex-col gap-2">
+    <div className="flex min-w-0 flex-col gap-2" data-presentacion={`grafico-${m}`}>
       <MarcoGrafico titulo={titulo} nombrePng={`${nombreBase}_${m}.png`} alDescargarCsv={alDescargarCsv}>
         <ChartContainer config={{}} className={cn(alto, 'aspect-auto w-full')}>
           <ComposedChart data={datos} margin={{ left: 0, right: 10, top: 8, bottom: 14 }}>

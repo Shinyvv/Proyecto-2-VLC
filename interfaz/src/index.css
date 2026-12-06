@@ -175,3 +175,30 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/*
+ * Modo presentación (fase 7): <html data-presentando>. Aumento selectivo (decisión de la fase 7):
+ * se ocultan los controles secundarios y las barras de ayuda, crecen las cifras clave × 1.25 y los
+ * trazos de los gráficos pasan de 2 a 3 px; el resto conserva su tamaño para seguir cabiendo en
+ * 1366 × 768 sin scroll.
+ */
+@layer components {
+  html[data-presentando] [data-oculto-en-presentacion] {
+    display: none;
+  }
+  html[data-presentando] .valor-kpi {
+    font-size: 27.5px;
+    line-height: 34px;
+  }
+  html[data-presentando] .veredicto-titulo {
+    font-size: 22.5px;
+    line-height: 30px;
+  }
+  html[data-presentando] [data-presentacion] .recharts-line-curve {
+    stroke-width: 3px;
+  }
+  html[data-presentando] [data-presentacion="tu-punto"] {
+    font-size: 17.5px;
+    line-height: 24px;
+  }
+}

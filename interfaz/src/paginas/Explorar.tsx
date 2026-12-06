@@ -24,7 +24,7 @@ const Escena3D = lazy(() => import('@/explorar/escena/Escena3D'))
 function Lienzo() {
   const { invalido, errores, punto, dibujados } = useDatos()
   return (
-    <section className="relative min-w-0 flex-1 overflow-hidden bg-lienzo" aria-label="Escena de la nave">
+    <section className="relative min-w-0 flex-1 overflow-hidden bg-lienzo" aria-label="Escena de la nave" data-presentacion="escena">
       <div className={cn('absolute inset-0 transition-opacity duration-150', invalido && 'opacity-50')}>
         <Suspense fallback={<Skeleton className="absolute inset-0 rounded-none bg-lienzo" />}>
           <Escena3D />
@@ -44,7 +44,7 @@ function Lienzo() {
           </AlertDescription>
         </Alert>
       ) : (
-        <p className="pointer-events-none absolute top-2.5 left-3 text-[11px] text-texto-tenue">
+        <p className="pointer-events-none absolute top-2.5 left-3 text-[11px] text-texto-tenue" data-oculto-en-presentacion>
           Arrastra el receptor · arrastra el fondo para girar · rueda para zoom · flechas para mover el receptor
         </p>
       )}
