@@ -110,6 +110,9 @@ notebooks/demo.ipynb  cuaderno con resultados y explorador (ipywidgets)
 
 - `docs/assumptions.md` y `docs/references.md`: supuestos del modelo y referencias.
 - `docs/presentacion/guion_y_preguntas.md`: guion de la exposición, de la demo y banco de preguntas.
+- `docs/presentacion/guion_presentacion.md`: guion alineado con los objetivos, entregables y criterios del enunciado.
+- `docs/presentacion/guia_de_uso.md`: guía de uso de la app en palabras simples.
+- `docs/presentacion/modulos_y_calculos.md`: qué hace cada módulo y cada cálculo, con ejemplos numéricos, para la defensa.
 - `docs/rediseno/`: el rediseño de la interfaz, fase a fase.
   - `decisiones.md`: todas las decisiones tomadas.
   - `fase8_cierre.md`: revisión final y lista de comprobación para el equipo de la demo.
