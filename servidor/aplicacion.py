@@ -40,7 +40,7 @@ from servidor.trabajos import ESTADOS_FINALES, GestorTrabajos, Trabajo
 DIRECTORIO_PRECALCULOS = servidor.RAIZ / "results" / "interfaz"
 DIRECTORIO_FRONT = servidor.RAIZ / "interfaz" / "dist"
 REALIZACIONES_VISTA_PREVIA = 1000  # P11: tope durante el arrastre del receptor
-REALIZACIONES_CURVA = 300  # igual que la app Streamlit
+REALIZACIONES_CURVA = 300  # igual que la app Streamlit anterior
 ORDEN_ESTADO = {"ok": 0, "warn": 1, "bad": 2}
 
 

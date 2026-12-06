@@ -14,7 +14,7 @@ export type Fila = Esquemas['FilaResultado']
 export type ModoBarrido = 'lognormal' | 'fijo'
 export type ModoVista = ModoBarrido | 'ambos'
 
-/** Realizaciones que ofrecen los barridos (las mismas que la app Streamlit). */
+/** Realizaciones que ofrecen los barridos (las mismas que la app Streamlit anterior). */
 export const OPCIONES_REALIZACIONES_BARRIDO = [100, 200, 300, 500, 1000, 2000] as const
 export const SEMILLA_EXPERIMENTOS = 42
 

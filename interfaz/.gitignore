@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Informe de la revisión en el equipo objetivo (npm run revision)
+revision/

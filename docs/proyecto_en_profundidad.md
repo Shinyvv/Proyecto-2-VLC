@@ -3,6 +3,8 @@
 > **Propósito de este documento:** describir de forma completa el proyecto, sus módulos y cada funcionalidad, para servir de base al rediseño de la interfaz (UI/UX). Cada "bloque" tiene su sección con subsecciones: **qué es**, **qué entra / qué sale**, **cómo funciona**, **cómo se presenta hoy** y **implicaciones de diseño** (fricciones detectadas y oportunidades).
 >
 > Fuente: lectura completa del código en `src/vlc/`, `app/`, `config/`, `docs/`, `run_all.py` y `tests/` (diciembre 2026).
+>
+> **Nota (fase 8 del rediseño):** la app Streamlit que describe este documento (`app/app.py`, `app/state.py`, `app/cache.py` y `app/components/`) se retiró al cerrar el rediseño. Sigue en el historial de git. Se conserva `app/core/`, que usa la API. La interfaz actual está en `interfaz/` y se documenta en `docs/rediseno/`.
 
 ---
 

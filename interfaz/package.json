@@ -10,7 +10,8 @@
     "build": "tsc -b && vite build",
     "demo": "npm run build && cd .. && python -m servidor",
     "test": "vitest run",
-    "prueba:humo": "playwright test",
+    "prueba:humo": "playwright test recorrido",
+    "revision": "playwright test -c playwright.revision.config.ts",
     "lint": "oxlint",
     "api:tipos": "cd .. && python -m servidor --openapi interfaz/src/api/openapi.json && cd interfaz && openapi-typescript src/api/openapi.json -o src/api/esquema.d.ts",
     "preview": "vite preview"

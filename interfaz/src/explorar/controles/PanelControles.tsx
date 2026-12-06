@@ -24,7 +24,7 @@ import { resumenAvisos } from './avisos'
 import { ControlBeta } from './ControlBeta'
 import { ControlDeslizante, EtiquetaControl } from './ControlDeslizante'
 
-// Textos de ayuda de la app actual (app/components/sidebar.py)
+// Textos de ayuda de la app Streamlit anterior (app/components/sidebar.py, en el historial de git)
 const AYUDA = {
   modelo: 'Fijo: β constante en todas las realizaciones (el outage solo vale 0 o 1). Lognormal: β fluctúa alrededor de su media con dispersión σ_ln. Beta: β = β_máx · U, con U ~ Beta(α, b); la media la fija β_máx.',
   sigma: 'Desviación típica del logaritmo de β (modo lognormal). 0.35 es el valor de E1, E5 y E6.',

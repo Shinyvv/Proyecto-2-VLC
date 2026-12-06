@@ -95,21 +95,24 @@ El texto también está en las notas del orador de cada diapositiva. No lo memor
 ## 3. Guion de la demo (3:40)
 
 **Preparación (antes de entrar a la sala):**
-1. `python -m streamlit run app/app.py` y dejar la pestaña del navegador abierta.
-2. Activar **Modo presentación**.
-3. Visitar **Barridos** E1 y E5 y **Validación** una vez para que queden en caché.
-4. Pulsar **Restablecer a referencia (E0)** y volver a **Escenario**.
-5. Plan B: si la app falla, seguir con las figuras de las diapositivas 9 a 14.
+1. Desde `interfaz/`, `npm run demo` (o `python -m servidor` desde la raíz si la build ya está hecha) y abrir http://127.0.0.1:8000/ en Chrome a pantalla completa (F11).
+2. Pulsar **Presentar** y esperar a que termine "Preparando el recorrido": a partir de ahí ningún paso espera.
+3. Dejar el recorrido en el paso 1 y volver a las diapositivas.
+4. Plan B: si la app falla, seguir con las figuras de las diapositivas 9 a 14.
 
-| Tiempo | Acción | Qué se ve (valores verificados) | Qué decir |
+Durante la demo solo se usan las flechas (o el mando de presentaciones). Esc sale del recorrido. Las cifras de la tabla son las que muestra la barra del recorrido.
+
+| Tiempo | Paso del recorrido | Qué se ve (valores verificados) | Qué decir |
 |---|---|---|---|
-| 10:20 | Escenario con E0 | LED, cono, receptor, rayo verde | «Esta es la geometría de la diapositiva 4, en vivo.» |
-| 10:50 | Pestaña Enlace | Cuatro tarjetas verdes, SNR 43.2 dB | «Referencia: todo cumple con 33 dB de margen.» |
-| 11:20 | Modo **lognormal**, β = 0.2, d = 7 m | BER 1.0·10⁻², outage 0.27, en rojo; polvo visible en Escenario | «El enlace se cae uno de cada cuatro instantes.» |
-| 12:00 | Sin mover nada, modo **fijo** | BER 7.2·10⁻⁵, outage 0, todo verde | «Mismo polvo promedio: el modelo fijo dice que todo está bien. Son las fluctuaciones las que cortan el enlace; por eso usamos lognormal.» |
-| 12:40 | Fijo, β = 0, d = 4 m, p_b = 0.2 | Obstáculo en Escenario; outage 0.18, BER 0.09 | «La BER es la mitad de p_b por construcción; para el bloqueo hay que mirar el outage.» |
-| 13:10 | Barridos → E1 y luego E5 | Transición en β y frontera de 10⁻³ | «Estas son las curvas de las diapositivas 9 y 10, recalculadas en vivo.» |
-| 14:00 | Volver a la presentación | — | — |
+| 10:20 | 1 / 7 Referencia E0 | Escena 3D: LED, cono, receptor, rayo | «Esta es la geometría de la diapositiva 4, en vivo.» |
+| 10:45 | 2 / 7 Enlace limpio | Vista lateral; KPI en verde, SNR 43.2 dB | «Referencia: todo cumple con 33 dB de margen.» |
+| 11:10 | 3 / 7 Polvo lognormal | β = 0.2, d = 7 m; BER 1.0·10⁻², outage 0.27, en rojo | «El enlace se cae uno de cada cuatro instantes.» |
+| 11:40 | 3 / 7 Polvo fijo | BER 7.2·10⁻⁵, outage 0, en verde, con la tarjeta "Con polvo fijo..." | «Mismo polvo promedio: el modelo fijo dice que todo está bien. Son las fluctuaciones las que cortan el enlace; por eso usamos lognormal.» |
+| 12:10 | 4 / 7 Bloqueo | Obstáculo en la escena; outage 0.18, BER 0.09 | «La BER es la mitad de p_b por construcción; para el bloqueo hay que mirar el outage.» |
+| 12:40 | 5 / 7 Barrido E1 | Outage frente a β a 9 m; la BER cruza 10⁻³ en β ≈ 0.018 | «Esta es la curva de la diapositiva 9: muy poco polvo basta a 9 m.» |
+| 13:05 | 5 / 7 Región operativa | Mapa E5 con la frontera blanca y el punto; distancia segura 5.9 m | «Esta es la región segura de la diapositiva 10.» |
+| 13:30 | 6 / 7 Wi-Fi y validación (opcional) | Aviso de limitaciones de Wi-Fi; 7 de 7 puntos dentro del IC | Solo si sobra tiempo: estos dos temas vienen en las diapositivas. |
+| 14:00 | Esc y volver a la presentación | — | — |
 
 ---
 
@@ -117,7 +120,7 @@ El texto también está en las notas del orador de cada diapositiva. No lo memor
 
 - [ ] Nombres, curso y fecha en la portada (reemplazar los corchetes).
 - [ ] Ensayo completo cronometrado al menos dos veces; anotar el tiempo en cada punto de control.
-- [ ] App lanzada y precalentada (sección 3), modo presentación activo.
+- [ ] App lanzada (sección 3) y recorrido preparado con **Presentar**, en el paso 1.
 - [ ] Notas del orador visibles en la vista del presentador.
 - [ ] Repartir quién responde qué tipo de pregunta (modelo vs resultados vs software).
 - [ ] Tener a mano estas cifras: 9.80 dB, 43.2 dB, 33.4 dB, β ≈ 0.02 a 9 m, tabla de E5, outage ≈ p_b, −1.6 dB, 13 %, 7 de 7.
@@ -213,7 +216,7 @@ Respuesta de 7: no. Muestra cómo responde el enlace a cada factor dentro de un 
 Respuesta de 7: reflexiones en paredes (componente no LOS), varias luminarias y traspaso entre celdas, bloqueo con duración, ancho de banda del LED e interferencia entre símbolos, luz ambiental variable y β medido. La arquitectura lo permite: cada fenómeno es un proceso del entorno.
 
 **E4 ★ ¿Qué aporta la app frente a los scripts?**
-Respuesta de 7: permite explorar cualquier combinación de parámetros en vivo con BER, outage y SNR a la vez, ver la geometría, y reproducir E1 a E5. Usa exactamente el mismo núcleo, así que no puede dar resultados distintos de los scripts.
+Respuesta de 7: permite explorar cualquier combinación de parámetros en vivo con BER, outage y SNR a la vez, ver la geometría en 3D, reproducir E1 a E6 y la región operativa, y validar el detector. Usa exactamente el mismo núcleo, así que no puede dar resultados distintos de los scripts.
 
 ---
 

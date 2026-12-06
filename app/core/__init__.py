@@ -1,1 +1,1 @@
-"""Lógica pura de la app (sin Streamlit): parámetros, presets, geometría y datos."""
+"""Lógica pura de la app, sin interfaz: parámetros, presets, geometría y datos."""

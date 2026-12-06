@@ -1,1 +1,1 @@
-"""Aplicación Streamlit del simulador VLC industrial (capa de presentación)."""
+"""Lógica de la aplicación (app/core), que usa la API de servidor/. La interfaz está en interfaz/."""

@@ -1,4 +1,4 @@
-"""Caché LRU en memoria con la misma clave que app/cache.py (configuración serializada)."""
+"""Caché LRU en memoria con la misma clave que usaba la app Streamlit (configuración serializada)."""
 
 from __future__ import annotations
 

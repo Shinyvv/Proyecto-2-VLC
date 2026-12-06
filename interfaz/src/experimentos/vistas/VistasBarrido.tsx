@@ -1,6 +1,6 @@
 /**
  * Vistas de los experimentos con curvas: E1 (polvo), E2 (distancia), E3 (bloqueo), E4 (temperatura)
- * y la comparación con Wi-Fi. Mismas reglas que la app actual (app/components/sweeps.py y
+ * y la comparación con Wi-Fi. Mismas reglas que la app Streamlit anterior (app/components/sweeps.py y
  * comparison.py): BER en log, outage con IC, SNR oculta donde la BER satura, referencias rotuladas.
  */
 

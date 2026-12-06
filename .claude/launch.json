@@ -4,20 +4,24 @@
     {
       "name": "interfaz",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "interfaz", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "interfaz",
+        "run",
+        "dev"
+      ],
       "port": 5173
     },
     {
       "name": "demo",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "servidor", "--puerto", "8000"],
+      "runtimeArgs": [
+        "-m",
+        "servidor",
+        "--puerto",
+        "8000"
+      ],
       "port": 8000
-    },
-    {
-      "name": "vlc-app",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "streamlit", "run", "app/app.py", "--server.headless", "true", "--server.port", "8501"],
-      "port": 8501
     }
   ]
 }

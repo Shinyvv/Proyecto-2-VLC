@@ -1,7 +1,7 @@
 """Preparación de datos para las pestañas: todo pasa por vlc.simulation.run.
 
 Cada función recibe un `runner` (por defecto `vlc.simulation.run`) para poder inyectar
-una versión con caché desde Streamlit y probar sin la UI.
+una versión con caché desde la API (servidor/cache.py) y probar sin la UI.
 """
 
 from __future__ import annotations
