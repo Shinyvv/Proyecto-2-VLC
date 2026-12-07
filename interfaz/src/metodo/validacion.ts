@@ -76,6 +76,9 @@ export function veredicto(puntos: PuntoValidacion[]): Veredicto {
   }
 }
 
+/** 10^n exacto: `10 ** n` no lo es para exponentes negativos (10 ** -4 = 0.00009999999999999999). */
+const potencia = (n: number) => Number(`1e${n}`)
+
 /**
  * Eje log de la BER ajustado a las décadas que ocupan los datos (puntos con su IC y curva): con
  * BER entre 10⁻⁵ y 10⁻² las décadas fijas de 10⁻¹² a 1 dejarían los puntos en una franja estrecha.
@@ -86,8 +89,8 @@ export function decadas(valores: number[]): { dominio: [number, number]; marcas:
   let inferior = Math.floor(Math.log10(Math.min(...positivos)))
   const superior = Math.max(Math.ceil(Math.log10(Math.max(...positivos))), inferior + 1)
   if (superior - inferior < 2) inferior -= 1
-  const marcas = Array.from({ length: superior - inferior + 1 }, (_, i) => 10 ** (inferior + i))
-  return { dominio: [10 ** inferior, 10 ** superior], marcas }
+  const marcas = Array.from({ length: superior - inferior + 1 }, (_, i) => potencia(inferior + i))
+  return { dominio: [potencia(inferior), potencia(superior)], marcas }
 }
 
 /** SNR de la curva analítica: la de los puntos con medio dB de margen, como la app actual. */
