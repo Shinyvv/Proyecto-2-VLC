@@ -61,18 +61,6 @@ Se abre en el navegador en `http://localhost:8501`. Para detenerla, `Ctrl+C` en 
 
 **Exportar**: cada pestaña tiene un botón **Datos (CSV)**. Para guardar un gráfico en **PNG** de alta resolución, usa el icono de cámara 📷 de la barra del gráfico.
 
-### Demostración de 5 minutos
-
-1. **(0:00) Referencia.** Pulsa *Restablecer a referencia (E0)* y activa *Modo presentación*. En **Escenario**: LED a 5 m, receptor a 1 m, d = 4 m y aire limpio.
-2. **(0:45) Enlace limpio.** Pestaña **Enlace**: las cuatro tarjetas en verde. Señala el margen sobre γ_th.
-3. **(1:30) Polvo.** Cambia el modo a *Lognormal* y sube β hasta ~0.2 m⁻¹ con d ≈ 7 m: el polvo se espesa en el escenario y la BER y el outage pasan a rojo. Sin mover nada más, cambia a *Fijo*: con el mismo β medio el enlace queda en verde (outage 0). Las fluctuaciones del polvo son las que cortan el enlace; por eso los barridos usan lognormal.
-4. **(2:30) Bloqueo.** Pon β = 0 y p_b = 0.2: aparece el obstáculo, el outage ≈ p_b y la BER ≈ 0.5·p_b. Explica por qué para el bloqueo la métrica útil es el outage.
-5. **(3:15) Barridos.** Muestra **E1** (zona de transición en β) y **E5** (frontera BER = 10⁻³ en el mapa β × d) como región operativa segura.
-6. **(4:00) Comparación y validación.** **Comparación** con el aviso de limitaciones de Wi-Fi y **Validación** (los puntos Monte Carlo caen sobre la curva teórica).
-7. **(4:45) Cierre** con las recomendaciones de `docs/assumptions.md`.
-
-Consejo: abre una vez **Barridos** (E1–E5) y **Validación** antes de presentar para que los resultados ya estén en caché.
-
 ### Estructura de la app
 
 ```
@@ -84,10 +72,3 @@ app/
   components/       # sidebar, scene, link, sweeps, comparison, validation, theme, export
 ```
 
-## Material de la presentación
-
-`docs/presentacion/guion_y_preguntas.md`: plan de tiempos, guion, guion de la demo con valores verificados y banco de preguntas con respuestas modelo.
-
-## Notebook
-
-`notebooks/demo.ipynb` sigue disponible (resultados guardados y explorador con ipywidgets).
